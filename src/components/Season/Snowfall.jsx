@@ -18,18 +18,18 @@ const random = (min, max) => min + Math.random() * (max - min);
 
 const makeFlakes = (count) =>
   Array.from({ length: count }, () => {
-    const size = random(1.8, 4.6);
+    const size = random(2.5, 6.8);
     // Bigger flakes are "closer": they fall faster, sway wider and look brighter.
-    const depth = (size - 1.8) / 2.8;
+    const depth = (size - 2.5) / 4.3;
     return {
-      near: size > 3.9,
+      near: size > 5.4,
       x: `${random(0, 100).toFixed(1)}%`,
       size: `${size.toFixed(1)}px`,
-      duration: `${(random(30, 44) - depth * 16).toFixed(1)}s`,
-      sway: `${random(3, 5).toFixed(1)}s`,
-      delay: `${(-random(0, 40)).toFixed(1)}s`,
-      drift: `${(10 + depth * 20 + random(0, 10)).toFixed(0)}px`,
-      opacity: (0.22 + depth * 0.4).toFixed(2),
+      duration: `${(random(20, 28) - depth * 12).toFixed(1)}s`,
+      sway: `${random(2.4, 4.2).toFixed(1)}s`,
+      delay: `${(-random(0, 26)).toFixed(1)}s`,
+      drift: `${(14 + depth * 26 + random(0, 14)).toFixed(0)}px`,
+      opacity: (0.4 + depth * 0.5).toFixed(2),
     };
   });
 
@@ -48,10 +48,9 @@ export default function Snowfall() {
     return () => window.clearTimeout(id);
   }, []);
 
-  // Quiet snowfall: a light drift, not a blizzard. Fewer flakes on phones.
-  // Generated once on the client (this never renders on the server).
+  // Fewer flakes on phones. Generated once on the client (this never renders on the server).
   const flakes = useMemo(
-    () => (ready ? makeFlakes(window.matchMedia("(max-width: 639px)").matches ? 12 : 22) : []),
+    () => (ready ? makeFlakes(window.matchMedia("(max-width: 639px)").matches ? 16 : 30) : []),
     [ready]
   );
 

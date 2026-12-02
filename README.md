@@ -124,16 +124,15 @@ before first paint. `src/season.css` and `src/components/Season/` do the rest.
 - Nothing outside a season is affected: the theme hangs off `html[data-season]`, and out of season
   `--season-bar-h` is `0px`, so the layout and the prerendered markup are exactly what they were.
 
-Christmas is deliberately restrained, because a novelty overlay undercuts the work on show:
+Christmas keeps blue as the brand colour and treats red, green and gold as accents only:
 
-- deep burgundy (`#4d1120`) and champagne gold (`#e3c27c`) instead of pillar-box red and lemon
-  yellow; blue stays the brand colour underneath, and the accents only appear in the bar, the glow
-  and the badge;
-- a mono-colour garland — mixed red/green/blue bulbs read as a fairground;
-- hairlines instead of stripes (the footer is a gold rule, not a candy cane), one soft warm glow
-  instead of a tri-colour rainbow, and nothing stuck on the logo;
-- slow, small motion (4–6 s cycles, a few degrees) that never competes with the hero headline;
-- reduced motion keeps the palette and drops every animation.
+- a crimson announcement bar (`#c1121f`) with a gold CTA and a thin gold underline;
+- a garland of warm bulbs under the header, swinging baubles beside the hero, a Santa hat on the
+  logo, a candy-cane rule on the footer and a soft red/green glow along the top of the viewport;
+- snowfall that stays out of the way: 30 flakes on desktop, 16 on phones, each one falling in a
+  straight line while it sways, with a pale ring so white flakes stay visible on the light background;
+- reduced motion drops the snow and the animation, and the footer switch turns the decoration off
+  entirely.
 
 Adding another season means adding an entry to `SEASONS`, `SEASON_FEATURES`, `SEASON_OFFERS` and
 `SEASON_COPY`; the bar, the toggles and the offer plumbing pick it up without further changes.

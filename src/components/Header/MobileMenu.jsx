@@ -73,13 +73,16 @@ export default function MobileMenu({ isOpen, toggleMenu, closeMenu, toggleTheme 
             aria-label="GlimmerInk Creations home"
             className="flex rounded-xl dark:bg-white dark:px-2 dark:py-1"
           >
-            <img
-              src="/images/logo-blue.webp"
-              alt="GlimmerInk Creations"
-              width="280"
-              height="121"
-              className="h-10 w-auto object-contain"
-            />
+            <span className="relative inline-flex">
+              <img
+                src="/images/logo-blue.webp"
+                alt="GlimmerInk Creations"
+                width="280"
+                height="121"
+                className="h-10 w-auto object-contain"
+              />
+              <span className="season-hat" aria-hidden="true" />
+            </span>
           </Link>
 
           <div className="flex items-center gap-2">
