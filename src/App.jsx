@@ -5,6 +5,7 @@ import { Link } from "@/components/ui/SlashLink";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import MobileActionBar from "./components/Header/MobileActionBar";
+import ConsentBanner from "./components/ui/ConsentBanner";
 import SeasonLayer from "./components/Season/SeasonLayer";
 import { pageview } from "./utils/analytics";
 import SEOHead from "./components/SEO/SEOHead";
@@ -47,22 +48,13 @@ const NotFound = () => {
         The link may be old or mistyped. Here is where you probably want to go.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          to="/"
-          className="inline-flex px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-        >
+        <Link to="/" className="btn-primary">
           Back to Home
         </Link>
-        <Link
-          to="/work"
-          className="inline-flex px-6 py-3 rounded-xl border border-gray-300 dark:border-gray-700 font-semibold hover:border-primary hover:text-primary dark:hover:text-primary-light transition-colors"
-        >
+        <Link to="/work" className="btn-outline">
           View selected work
         </Link>
-        <Link
-          to="/contact"
-          className="inline-flex px-6 py-3 rounded-xl border border-gray-300 dark:border-gray-700 font-semibold hover:border-primary hover:text-primary dark:hover:text-primary-light transition-colors"
-        >
+        <Link to="/contact" className="btn-outline">
           Get a quote
         </Link>
       </div>
@@ -161,6 +153,9 @@ function AppShell() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Consent prompt, only while the visitor has not answered */}
+      <ConsentBanner />
 
       {/* Phones only: fixed Call / WhatsApp bar */}
       <MobileActionBar />

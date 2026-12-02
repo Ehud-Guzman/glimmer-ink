@@ -15,12 +15,18 @@ const Breadcrumbs = ({ items = [], className = "" }) => {
           return (
             <li key={`${item.path}-${index}`} className="flex items-center gap-1.5">
               {isLast ? (
-                <span aria-current="page" className="font-medium text-text-light dark:text-text-dark line-clamp-1">
+                <span
+                  aria-current="page"
+                  className="font-medium text-text-light dark:text-text-dark line-clamp-1"
+                >
                   {item.name}
                 </span>
               ) : (
                 <>
-                  <Link to={item.path} className="hover:text-primary dark:hover:text-primary-light transition-colors">
+                  <Link
+                    to={item.path}
+                    className="hover:text-primary dark:hover:text-primary-light transition-colors"
+                  >
                     {item.name}
                   </Link>
                   <ChevronRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

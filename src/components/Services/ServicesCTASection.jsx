@@ -50,7 +50,7 @@ const ServicesCTASection = () => {
               Amazing Together
             </span>
           </h2>
-          
+
           <p className="text-gray-600 dark:text-gray-300 mb-8 text-lg leading-relaxed">
             Whether you have a clear brief or just a rough idea, I'll help you shape it into
             something real. Share your project details and get a straight, honest plan.
@@ -106,33 +106,39 @@ const ServicesCTASection = () => {
 
             const content = (
               <>
-                <div className={`p-3 rounded-xl w-fit mb-4 ${
-                  method.primary
-                    ? "bg-white/20"
-                    : "bg-primary/10 dark:bg-primary/20"
-                }`}>
-                  <Icon className={`w-6 h-6 ${
-                    method.primary
-                      ? "text-white"
-                      : "text-primary dark:text-primary-light"
-                  }`} />
+                <div
+                  className={`p-3 rounded-xl w-fit mb-4 ${
+                    method.primary ? "bg-white/20" : "bg-primary/10 dark:bg-primary/20"
+                  }`}
+                >
+                  <Icon
+                    className={`w-6 h-6 ${
+                      method.primary ? "text-white" : "text-primary dark:text-primary-light"
+                    }`}
+                  />
                 </div>
-                
-                <h3 className={`text-xl font-bold mb-2 ${
-                  method.primary ? "text-white" : "text-gray-900 dark:text-white"
-                }`}>
+
+                <h3
+                  className={`text-xl font-bold mb-2 ${
+                    method.primary ? "text-white" : "text-gray-900 dark:text-white"
+                  }`}
+                >
                   {method.title}
                 </h3>
-                
-                <p className={`mb-4 text-sm ${
-                  method.primary ? "text-white/95" : "text-gray-600 dark:text-gray-300"
-                }`}>
+
+                <p
+                  className={`mb-4 text-sm ${
+                    method.primary ? "text-white/95" : "text-gray-600 dark:text-gray-300"
+                  }`}
+                >
                   {method.description}
                 </p>
-                
-                <div className={`flex items-center gap-2 text-sm font-medium ${
-                  method.primary ? "text-white" : "text-primary dark:text-primary-light"
-                }`}>
+
+                <div
+                  className={`flex items-center gap-2 text-sm font-medium ${
+                    method.primary ? "text-white" : "text-primary dark:text-primary-light"
+                  }`}
+                >
                   {method.action}
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>

@@ -10,13 +10,23 @@ import pageSeo from "../data/pageSeo";
 import { faqPage, serviceList } from "../data/schema";
 import { serviceFaqs } from "../data/faqs";
 import { Link } from "@/components/ui/SlashLink";
-import { ArrowRight, CheckCircle2, Code2, Palette, ShoppingCart, Database, Zap, Layout } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  Palette,
+  ShoppingCart,
+  Database,
+  Zap,
+  Layout,
+} from "lucide-react";
 
 const services = [
   {
     icon: Code2,
     title: "Business Websites",
-    description: "Clean, fast websites built to present your business clearly and drive enquiries — from simple landing pages to full multi-page sites.",
+    description:
+      "Clean, fast websites built to present your business clearly and drive enquiries — from simple landing pages to full multi-page sites.",
     features: [
       "React & Tailwind builds",
       "Mobile-first responsive design",
@@ -27,18 +37,15 @@ const services = [
   {
     icon: Layout,
     title: "Web Applications",
-    description: "Full-stack web apps with dynamic data, user accounts, and admin panels — built for real business workflows.",
-    features: [
-      "Frontend + backend",
-      "Admin dashboards",
-      "User authentication",
-      "API integrations",
-    ],
+    description:
+      "Full-stack web apps with dynamic data, user accounts, and admin panels — built for real business workflows.",
+    features: ["Frontend + backend", "Admin dashboards", "User authentication", "API integrations"],
   },
   {
     icon: Database,
     title: "Business Systems",
-    description: "Custom management systems for schools, clinics, legal offices, and operational teams — structured around your actual workflow.",
+    description:
+      "Custom management systems for schools, clinics, legal offices, and operational teams — structured around your actual workflow.",
     features: [
       "Role-based access control",
       "Records & data management",
@@ -49,7 +56,8 @@ const services = [
   {
     icon: ShoppingCart,
     title: "E-Commerce",
-    description: "Online stores with product catalogs, payment integration, and order management built for the Kenyan market.",
+    description:
+      "Online stores with product catalogs, payment integration, and order management built for the Kenyan market.",
     features: [
       "M-Pesa & card payments",
       "Product catalog & filters",
@@ -60,7 +68,8 @@ const services = [
   {
     icon: Palette,
     title: "UI/UX Design",
-    description: "Interface design focused on clarity and usability — from wireframes to polished, production-ready designs.",
+    description:
+      "Interface design focused on clarity and usability — from wireframes to polished, production-ready designs.",
     features: [
       "Wireframing & prototyping",
       "Design systems",
@@ -71,7 +80,8 @@ const services = [
   {
     icon: Zap,
     title: "Maintenance & Support",
-    description: "Ongoing support, bug fixes, and performance improvements to keep your site or system running smoothly after launch.",
+    description:
+      "Ongoing support, bug fixes, and performance improvements to keep your site or system running smoothly after launch.",
     features: [
       "Bug fixes & updates",
       "Performance monitoring",
@@ -119,16 +129,17 @@ const Services = () => {
               Bigger project? Custom scope, custom quote.
             </h2>
             <p className="text-text-muted dark:text-gray-300 leading-relaxed mb-5">
-              Booking platforms, multi-page corporate sites, multi-user systems and integrations are scoped
-              after a short discovery call, so the quote reflects your actual operations rather than a
-              template. The Hotel Itoya platform is an example of this kind of project.
+              Booking platforms, multi-page corporate sites, multi-user systems and integrations are
+              scoped after a short discovery call, so the quote reflects your actual operations
+              rather than a template. The Hotel Itoya platform is an example of this kind of
+              project.
             </p>
-            <Link
-              to="/contact"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-            >
+            <Link to="/contact" className="group btn-primary">
               Request a custom quote
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
           <ul className="min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
@@ -143,7 +154,10 @@ const Services = () => {
                 key={item}
                 className="flex items-start gap-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-background-light dark:bg-gray-950 px-3.5 py-2.5 text-sm text-gray-700 dark:text-gray-300"
               >
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+                <CheckCircle2
+                  className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light"
+                  aria-hidden="true"
+                />
                 {item}
               </li>
             ))}

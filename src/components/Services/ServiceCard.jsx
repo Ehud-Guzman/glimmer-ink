@@ -24,28 +24,24 @@ const ServiceCard = ({ service, index }) => {
         </span>
       </div>
 
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-        {title}
-      </h3>
-      
-      <p className="text-gray-600 dark:text-gray-300 mb-6">
-        {description}
-      </p>
+      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{title}</h3>
+
+      <p className="text-gray-600 dark:text-gray-300 mb-6">{description}</p>
 
       <div className="space-y-3">
         {features.map((feature, idx) => (
           <div key={idx} className="flex items-center gap-3">
             <CheckCircle className="w-4 h-4 text-primary dark:text-primary-light flex-shrink-0" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {feature}
-            </span>
+            <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
           </div>
         ))}
       </div>
 
       <div className="mt-6 pt-5 border-t border-gray-100 dark:border-gray-700">
         <button
-          onClick={() => document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" })}
+          onClick={() =>
+            document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" })
+          }
           className="text-primary dark:text-primary-light font-medium text-sm hover:underline flex items-center gap-2"
         >
           Get a quote

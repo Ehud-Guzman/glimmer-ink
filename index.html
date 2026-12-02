@@ -8,8 +8,14 @@
 
     <title>Web Designer & Developer in Busia, Kenya | GlimmerInk Creations</title>
 
-    <meta name="description" content="Web developer in Busia, Kenya building fast business websites, e-commerce, dashboards and custom systems. See live client work and get a quote in KES." />
-    <meta name="keywords" content="web developer busia, website developers in busia, web design busia, web developer kenya, website design kenya, react developer kenya, business systems kenya, glimmerink" />
+    <meta
+      name="description"
+      content="Web developer in Busia, Kenya building fast business websites, e-commerce, dashboards and custom systems. See live client work and get a quote in KES."
+    />
+    <meta
+      name="keywords"
+      content="web developer busia, website developers in busia, web design busia, web developer kenya, website design kenya, react developer kenya, business systems kenya, glimmerink"
+    />
     <meta name="author" content="Ehud Mwai — GlimmerInk Creations" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#2563EB" />
@@ -17,7 +23,14 @@
     <script>
       (() => {
         try {
-          const theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+          const stored = localStorage.getItem("theme");
+          // No saved choice yet: follow the operating system. Without this a
+          // visitor who runs their machine in dark mode gets a white flash on
+          // every page, because only an explicit toggle used to win.
+          const prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme =
+            stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
           document.documentElement.classList.toggle("dark", theme === "dark");
           document.documentElement.style.colorScheme = theme;
           const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -55,7 +68,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GlimmerInk Creations" />
     <meta property="og:title" content="GlimmerInk Creations — Where Code Meets Imagination" />
-    <meta property="og:description" content="Kenya-based freelance creative studio building premium websites, brand identities, and custom digital systems for modern businesses." />
+    <meta
+      property="og:description"
+      content="Kenya-based freelance creative studio building premium websites, brand identities, and custom digital systems for modern businesses."
+    />
     <meta property="og:url" content="https://glimmerink.co.ke/" />
     <meta property="og:image" content="https://glimmerink.co.ke/images/og/home.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -68,47 +84,133 @@
     <meta name="twitter:site" content="@GlimmerInk_" />
     <meta name="twitter:creator" content="@GlimmerInk_" />
     <meta name="twitter:title" content="GlimmerInk Creations — Where Code Meets Imagination" />
-    <meta name="twitter:description" content="Kenya-based freelance creative studio. Premium websites, brand identities & custom digital systems." />
+    <meta
+      name="twitter:description"
+      content="Kenya-based freelance creative studio. Premium websites, brand identities & custom digital systems."
+    />
     <meta name="twitter:image" content="https://glimmerink.co.ke/images/og/home.jpg" />
     <meta name="twitter:image:alt" content="GlimmerInk Creations" />
 
     <!-- ── PERFORMANCE ───────────────────────── -->
-    <link rel="preload" as="image" type="image/webp"
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
       href="/images/illustration-400.webp"
       imagesrcset="/images/illustration-400.webp 400w, /images/illustration-800.webp 800w, /images/illustration.webp 1200w"
       imagesizes="(max-width: 768px) 100vw, (min-width: 1536px) 576px, 512px"
       fetchpriority="high"
     />
-    <link rel="preload" as="image" type="image/webp" href="/images/logo-blue.webp" fetchpriority="high" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-latin-700-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-latin-600-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin-400-normal.woff2" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/logo-blue.webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/space-grotesk-latin-700-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/space-grotesk-latin-600-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/fonts/inter-latin-400-normal.woff2"
+    />
     <link rel="dns-prefetch" href="https://api.emailjs.com" />
 
     <!-- ── GOOGLE ANALYTICS ──────────────────── -->
+    <!--
+      Consent first. Nothing is requested from Google and no analytics cookie is
+      written until the visitor accepts in the banner (components/ui/ConsentBanner.jsx);
+      the gtag() calls below only fill the in-page dataLayer queue, so events that
+      happen before then are held in memory and sent once consent arrives.
+    -->
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-7F9GC4PTFB', { send_page_view: false });
-      // gtag.js is ~175 KB and its parse/run cost blocks the main thread, so it
-      // loads on the visitor's first interaction, or 8 s after load as a fallback
-      // so quiet visits are still counted. Events fired before it loads wait in
-      // the dataLayer queue (see utils/analytics.js) and are sent once it arrives.
-      var gtmLoaded = false;
-      var gtmEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-      function loadGTM() {
-        if (gtmLoaded) return;
-        gtmLoaded = true;
-        gtmEvents.forEach(function (e) { window.removeEventListener(e, loadGTM); });
-        var s = document.createElement('script');
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7F9GC4PTFB';
-        s.async = true;
-        document.head.appendChild(s);
+      function gtag() {
+        dataLayer.push(arguments);
       }
-      gtmEvents.forEach(function (e) { window.addEventListener(e, loadGTM, { passive: true }); });
-      window.addEventListener('load', function () { setTimeout(loadGTM, 8000); });
+      gtag("js", new Date());
+      gtag("config", "G-7F9GC4PTFB", { send_page_view: false });
+
+      (function () {
+        var KEY = "analytics-consent";
+        var loaded = false;
+        var events = ["pointerdown", "keydown", "scroll", "touchstart"];
+
+        // gtag.js is ~175 KB and its parse/run cost blocks the main thread, so
+        // even once consent is given it loads on the first interaction, or after
+        // a short fallback delay, rather than competing with first paint.
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (e) {
+            window.removeEventListener(e, load);
+          });
+          var pre = document.createElement("link");
+          pre.rel = "preconnect";
+          pre.href = "https://www.googletagmanager.com";
+          document.head.appendChild(pre);
+          var s = document.createElement("script");
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-7F9GC4PTFB";
+          s.async = true;
+          document.head.appendChild(s);
+        }
+
+        function schedule(delay) {
+          events.forEach(function (e) {
+            window.addEventListener(e, load, { passive: true });
+          });
+          var wait = function () {
+            setTimeout(load, delay || 8000);
+          };
+          if (document.readyState === "complete") wait();
+          else window.addEventListener("load", wait);
+        }
+
+        var read = function () {
+          try {
+            return localStorage.getItem(KEY);
+          } catch (e) {
+            return null;
+          }
+        };
+        var write = function (value) {
+          try {
+            value === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, value);
+          } catch (e) {}
+        };
+
+        // Used by the banner and the "Analytics settings" link in the footer.
+        window.glimmerConsent = {
+          get: read,
+          accept: function () {
+            write("granted");
+            schedule(2500);
+          },
+          deny: function () {
+            write("denied");
+          },
+          reset: function () {
+            write(null);
+          },
+        };
+
+        if (read() === "granted") schedule(8000);
+      })();
     </script>
   </head>
 
@@ -121,21 +223,30 @@
          visitors which parts still need JS. -->
     <noscript>
       <style>
-        [style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; }
-        [style*="translateY"], [style*="translateX"] { transform: none !important; }
+        [style*="opacity:0"],
+        [style*="opacity: 0"] {
+          opacity: 1 !important;
+        }
+        [style*="translateY"],
+        [style*="translateX"] {
+          transform: none !important;
+        }
         .nojs-banner {
           position: relative;
           z-index: 1;
           margin-top: 80px;
           padding: 0.7rem 1.25rem;
-          background: #1D4ED8;
+          background: #1d4ed8;
           color: #ffffff;
           font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
           font-size: 0.8rem;
           line-height: 1.5;
           text-align: center;
         }
-        .nojs-banner a { color: #ffffff; text-decoration: underline; }
+        .nojs-banner a {
+          color: #ffffff;
+          text-decoration: underline;
+        }
       </style>
       <div class="nojs-banner">
         JavaScript is off, so the theme toggle, project filters and contact form are unavailable.

@@ -56,7 +56,9 @@ const Grid = ({ projects = [] }) => {
 
             <div className="p-6">
               <div className="flex justify-between items-start mb-3 gap-3">
-                <h3 className="text-xl font-semibold leading-tight">{project.title || "Untitled Project"}</h3>
+                <h3 className="text-xl font-semibold leading-tight">
+                  {project.title || "Untitled Project"}
+                </h3>
                 {!!project.year && (
                   <span className="text-sm text-text-muted dark:text-gray-400 whitespace-nowrap">
                     {project.year}
@@ -97,7 +99,7 @@ const Grid = ({ projects = [] }) => {
               <div className="flex gap-3">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="flex-1 py-2.5 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors text-sm font-medium text-center"
+                  className="btn-primary flex-1 rounded-lg py-2.5 text-sm font-medium"
                   aria-label={`View case study for ${project.title || "project"}`}
                 >
                   View Case Study

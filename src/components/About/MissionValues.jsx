@@ -5,12 +5,14 @@ const commitments = [
   {
     icon: FileText,
     title: "Fixed quotes",
-    description: "You get scope, timeline and price in KES before any work starts, so there are no surprises.",
+    description:
+      "You get scope, timeline and price in KES before any work starts, so there are no surprises.",
   },
   {
     icon: Smartphone,
     title: "Mobile-first",
-    description: "Most of your visitors are on phones, so every site is designed and tested there first.",
+    description:
+      "Most of your visitors are on phones, so every site is designed and tested there first.",
   },
   {
     icon: Zap,
@@ -25,12 +27,14 @@ const commitments = [
   {
     icon: LayoutDashboard,
     title: "Easy to manage",
-    description: "Admin panels and a clear handover so you can update content without calling a developer.",
+    description:
+      "Admin panels and a clear handover so you can update content without calling a developer.",
   },
   {
     icon: LifeBuoy,
     title: "Support after launch",
-    description: "30 days of free support for fixes and small updates, with maintenance available after that.",
+    description:
+      "30 days of free support for fixes and small updates, with maintenance available after that.",
   },
 ];
 
@@ -53,11 +57,16 @@ const MissionValues = () => (
         >
           <div className="flex items-center gap-3 mb-3">
             <div className="p-2.5 rounded-xl bg-primary/10 dark:bg-primary/20">
-              <item.icon className="w-5 h-5 text-primary dark:text-primary-light" aria-hidden="true" />
+              <item.icon
+                className="w-5 h-5 text-primary dark:text-primary-light"
+                aria-hidden="true"
+              />
             </div>
             <h3 className="text-lg font-bold text-gray-900 dark:text-white">{item.title}</h3>
           </div>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">{item.description}</p>
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+            {item.description}
+          </p>
         </div>
       ))}
     </div>

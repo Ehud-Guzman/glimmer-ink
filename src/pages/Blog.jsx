@@ -36,8 +36,8 @@ const Blog = () => {
           </span>
         </h1>
         <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl">
-          Plain-language articles on websites, pricing and getting found on Google, written from real
-          client work in Busia and across Kenya.
+          Plain-language articles on websites, pricing and getting found on Google, written from
+          real client work in Busia and across Kenya.
         </p>
       </section>
 
@@ -54,12 +54,18 @@ const Blog = () => {
               className="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 sm:p-8 hover:shadow-xl transition-shadow"
             >
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className={`px-3 py-1 rounded-full text-xs font-semibold ${categoryColors[post.category] || "bg-gray-100 text-gray-700"}`}>
+                <span
+                  className={`px-3 py-1 rounded-full text-xs font-semibold ${categoryColors[post.category] || "bg-gray-100 text-gray-700"}`}
+                >
                   {post.category}
                 </span>
                 <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                   <Calendar className="w-3.5 h-3.5" />
-                  {new Date(post.date).toLocaleDateString("en-KE", { year: "numeric", month: "long", day: "numeric" })}
+                  {new Date(post.date).toLocaleDateString("en-KE", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
                 </span>
                 <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                   <Clock className="w-3.5 h-3.5" />
@@ -78,7 +84,10 @@ const Blog = () => {
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div className="flex flex-wrap gap-2">
                   {post.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-xs text-gray-600 dark:text-gray-300">
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-xs text-gray-600 dark:text-gray-300"
+                    >
                       {tag}
                     </span>
                   ))}
@@ -95,15 +104,14 @@ const Blog = () => {
         </div>
 
         <div className="mt-12 rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-9 sm:px-10 text-center">
-          <h2 className="font-display text-xl sm:text-2xl font-bold mb-2">Need a website for your business?</h2>
+          <h2 className="font-display text-xl sm:text-2xl font-bold mb-2">
+            Need a website for your business?
+          </h2>
           <p className="text-gray-300 mb-6 text-sm sm:text-base max-w-md mx-auto">
             Tell me what you need and get a clear quote in KES, with a reply within 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-colors text-sm"
-            >
+            <Link to="/contact" className="btn-primary text-sm">
               Get a quote <ArrowRight className="w-4 h-4" />
             </Link>
             <a

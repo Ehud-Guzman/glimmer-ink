@@ -5,9 +5,7 @@
 // first load. This module is also imported by the prerender/SSR entry, so it
 // must stay free of browser access at import time.
 const getGtag = () =>
-  typeof window !== "undefined" && typeof window.gtag === "function"
-    ? window.gtag
-    : null;
+  typeof window !== "undefined" && typeof window.gtag === "function" ? window.gtag : null;
 
 export const pageview = (url) => {
   const gtag = getGtag();

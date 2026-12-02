@@ -1,5 +1,11 @@
 import { useMemo, useSyncExternalStore } from "react";
-import { SEASON_COPY, SEASON_FEATURES, SEASON_OFFERS, seasonEnd, seasonWindow } from "@/data/seasons";
+import {
+  SEASON_COPY,
+  SEASON_FEATURES,
+  SEASON_OFFERS,
+  seasonEnd,
+  seasonWindow,
+} from "@/data/seasons";
 
 // The page-load script in index.html (built by the season-boot plugin) decides
 // which season applies and records it as data-season-* attributes on <html>.
@@ -33,7 +39,15 @@ const daysLeft = (name, year) => {
 const read = () => {
   if (typeof document === "undefined") return "";
   const d = document.documentElement.dataset;
-  return [d.season, d.seasonName, d.seasonPhase, d.seasonYear, d.seasonBar, d.seasonSnow, d.seasonName ? daysLeft(d.seasonName, d.seasonYear) : ""]
+  return [
+    d.season,
+    d.seasonName,
+    d.seasonPhase,
+    d.seasonYear,
+    d.seasonBar,
+    d.seasonSnow,
+    d.seasonName ? daysLeft(d.seasonName, d.seasonYear) : "",
+  ]
     .map((value) => value || "")
     .join("|");
 };
@@ -74,7 +88,10 @@ export function useSeason() {
       ...raw,
       text: fill(raw.text),
       short: fill(raw.short),
-      cta: raw.cta.claim && offer ? { label: raw.cta.label, to: `/contact?offer=${offer.claim}` } : raw.cta,
+      cta:
+        raw.cta.claim && offer
+          ? { label: raw.cta.label, to: `/contact?offer=${offer.claim}` }
+          : raw.cta,
     };
 
     return {

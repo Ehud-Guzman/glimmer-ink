@@ -13,7 +13,7 @@ export default function MobileActionBar() {
       <div className="grid grid-cols-2 gap-2.5">
         <a
           href="tel:+254746527253"
-          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white active:bg-primary-dark"
+          className="btn-primary px-4 py-2.5 text-sm active:bg-primary-dark"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           Call

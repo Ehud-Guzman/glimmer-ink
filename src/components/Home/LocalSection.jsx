@@ -15,16 +15,17 @@ const LocalSection = () => (
           Your web developer in {LOCATION.town}, {LOCATION.country}
         </h2>
         <p className="text-text-light/75 dark:text-text-dark/75 leading-relaxed mb-6">
-          Looking for a website developer in {LOCATION.town}? I build business websites, online shops and
-          management systems for local businesses, with in-person meetings across {LOCATION.county}. Being
-          based here doesn&apos;t limit me: I work with clients anywhere in {LOCATION.country}, fully remotely.
+          Looking for a website developer in {LOCATION.town}? I build business websites, online
+          shops and management systems for local businesses, with in-person meetings across{" "}
+          {LOCATION.county}. Being based here doesn&apos;t limit me: I work with clients anywhere in{" "}
+          {LOCATION.country}, fully remotely.
         </p>
-        <Link
-          to={LOCATION.landingPath}
-          className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-        >
+        <Link to={LOCATION.landingPath} className="group btn-primary">
           Web design in {LOCATION.town}
-          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <ArrowRight
+            className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </div>
 

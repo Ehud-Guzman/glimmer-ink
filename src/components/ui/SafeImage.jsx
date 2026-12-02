@@ -13,7 +13,10 @@ const SafeImage = ({ src, alt, className, sizes = "100vw", priority = false }) =
   const meta = error ? undefined : imageMeta[src];
   const [width, height, ...twinWidths] = meta ?? [];
   const srcSet = twinWidths.length
-    ? [...twinWidths.map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`), `${src} ${width}w`].join(", ")
+    ? [
+        ...twinWidths.map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`),
+        `${src} ${width}w`,
+      ].join(", ")
     : undefined;
 
   return (

@@ -31,15 +31,17 @@ const AboutCTASection = () => {
 
   return (
     <section className="py-12 md:py-16 2xl:py-24 container-page">
-      <div className="bg-gradient-to-r from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 
-                    rounded-3xl p-8 md:p-12 border border-primary/20 dark:border-primary/30">
+      <div
+        className="bg-gradient-to-r from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 
+                    rounded-3xl p-8 md:p-12 border border-primary/20 dark:border-primary/30"
+      >
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
             Have a project in mind?
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Tell me what you need and I&apos;ll reply with honest advice and a clear quote,
-            or look through the portfolio first.
+            Tell me what you need and I&apos;ll reply with honest advice and a clear quote, or look
+            through the portfolio first.
           </p>
         </div>
 
@@ -59,30 +61,34 @@ const AboutCTASection = () => {
                     : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
                 }`}
               >
-                <div className={`p-3 rounded-xl w-fit mb-4 ${
-                  action.primary
-                    ? "bg-white/20"
-                    : "bg-primary/10 dark:bg-primary/20"
-                }`}>
-                  <Icon className={`w-6 h-6 ${
-                    action.primary
-                      ? "text-white"
-                      : "text-primary dark:text-primary-light"
-                  }`} />
+                <div
+                  className={`p-3 rounded-xl w-fit mb-4 ${
+                    action.primary ? "bg-white/20" : "bg-primary/10 dark:bg-primary/20"
+                  }`}
+                >
+                  <Icon
+                    className={`w-6 h-6 ${
+                      action.primary ? "text-white" : "text-primary dark:text-primary-light"
+                    }`}
+                  />
                 </div>
-                
-                <h3 className={`text-xl font-bold mb-2 ${
-                  action.primary ? "text-white" : "text-gray-900 dark:text-white"
-                }`}>
+
+                <h3
+                  className={`text-xl font-bold mb-2 ${
+                    action.primary ? "text-white" : "text-gray-900 dark:text-white"
+                  }`}
+                >
                   {action.title}
                 </h3>
-                
-                <p className={`mb-6 text-sm ${
-                  action.primary ? "text-white/95" : "text-gray-600 dark:text-gray-300"
-                }`}>
+
+                <p
+                  className={`mb-6 text-sm ${
+                    action.primary ? "text-white/95" : "text-gray-600 dark:text-gray-300"
+                  }`}
+                >
                   {action.description}
                 </p>
-                
+
                 {action.href.startsWith("/") ? (
                   <Link
                     to={action.href}
@@ -119,11 +125,12 @@ const AboutCTASection = () => {
         <div className="pt-8 border-t border-primary/20 dark:border-primary/30">
           <div className="grid sm:grid-cols-3 gap-6 text-center">
             <div>
-              <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
-                Email
-              </div>
-              <a href="mailto:nyamuehud@gmail.com" className="text-gray-900 dark:text-white 
-                                                               hover:text-primary dark:hover:text-primary-light">
+              <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">Email</div>
+              <a
+                href="mailto:nyamuehud@gmail.com"
+                className="text-gray-900 dark:text-white 
+                                                               hover:text-primary dark:hover:text-primary-light"
+              >
                 nyamuehud@gmail.com
               </a>
             </div>
@@ -131,17 +138,13 @@ const AboutCTASection = () => {
               <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
                 Location
               </div>
-              <div className="text-gray-900 dark:text-white">
-                {LOCATION_LABEL}
-              </div>
+              <div className="text-gray-900 dark:text-white">{LOCATION_LABEL}</div>
             </div>
             <div>
               <div className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
                 Response Time
               </div>
-              <div className="text-gray-900 dark:text-white">
-                Within 24 hours
-              </div>
+              <div className="text-gray-900 dark:text-white">Within 24 hours</div>
             </div>
           </div>
         </div>

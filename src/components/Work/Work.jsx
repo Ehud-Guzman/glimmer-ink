@@ -79,7 +79,7 @@ const WorkPage = ({ projects = [] }) => {
           <div className="text-center mt-12">
             <motion.button
               onClick={loadMore}
-              className="px-8 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary-dark transition-colors shadow-md"
+              className="btn-primary rounded-lg px-8 font-medium shadow-md"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
             >

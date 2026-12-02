@@ -1,9 +1,24 @@
-import { ArrowRight, Gift, GraduationCap, PartyPopper, Search, Snowflake, TreePine, X } from "lucide-react";
+import {
+  ArrowRight,
+  Gift,
+  GraduationCap,
+  PartyPopper,
+  Search,
+  Snowflake,
+  TreePine,
+  X,
+} from "lucide-react";
 import { Link } from "@/components/ui/SlashLink";
 import { trackEvent } from "@/utils/analytics";
 import { closeBar, setSnow, useSeason } from "@/utils/season";
 
-const icons = { tree: TreePine, gift: Gift, party: PartyPopper, school: GraduationCap, search: Search };
+const icons = {
+  tree: TreePine,
+  gift: Gift,
+  party: PartyPopper,
+  school: GraduationCap,
+  search: Search,
+};
 
 // Slim festive strip at the top of the fixed header. The empty strip is always
 // in the prerendered markup, and season.css only gives it height in season, so
@@ -29,7 +44,12 @@ export default function SeasonBar() {
             )}
             <Link
               to={copy.cta.to}
-              onClick={() => trackEvent("offer_click", { offer: offer?.claim ?? "none", source: "announcement_bar" })}
+              onClick={() =>
+                trackEvent("offer_click", {
+                  offer: offer?.claim ?? "none",
+                  source: "announcement_bar",
+                })
+              }
               className="season-bar__cta hidden shrink-0 items-center gap-1 font-semibold text-[var(--season-gold)] underline-offset-4 hover:underline sm:inline-flex"
             >
               {copy.cta.label}

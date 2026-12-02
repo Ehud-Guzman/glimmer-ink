@@ -12,27 +12,26 @@ const FeaturedProject = ({ project }) => {
   if (!project) return null;
 
   const hasLive = isValidExternalUrl(project.url);
-  const images = project.images?.length ? project.images : [project.fullImage || project.thumbnail].filter(Boolean);
+  const images = project.images?.length
+    ? project.images
+    : [project.fullImage || project.thumbnail].filter(Boolean);
 
   return (
     <section className="py-12 md:py-16 2xl:py-24 bg-background-light dark:bg-background-dark">
       <div className="container-page">
-
         {/* Section label */}
         <div className="text-center mb-8 md:mb-10">
           <span className="inline-block px-4 py-1.5 bg-primary/10 dark:bg-primary/20 text-primary-dark dark:text-primary-light rounded-full text-sm font-semibold tracking-wide mb-4">
             Featured Case Study
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold font-display">
-            {project.title}
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-display">{project.title}</h2>
           <p className="mt-3 text-text-muted dark:text-gray-400 text-sm">
-            {project.type} · {project.year}{project.client ? ` · ${project.client}` : ""}
+            {project.type} · {project.year}
+            {project.client ? ` · ${project.client}` : ""}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-
           {/* LEFT — Image gallery */}
           <div className="space-y-4">
             <motion.div
@@ -76,7 +75,6 @@ const FeaturedProject = ({ project }) => {
 
           {/* RIGHT — Case study content */}
           <div className="space-y-6">
-
             {/* Description */}
             <p className="text-text-muted dark:text-gray-300 leading-relaxed text-base">
               {project.description}
@@ -90,7 +88,10 @@ const FeaturedProject = ({ project }) => {
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {project.features.slice(0, 4).map((f, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-text-muted dark:text-gray-300">
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-sm text-text-muted dark:text-gray-300"
+                    >
                       <CheckCircle2 className="text-primary dark:text-primary-light mt-0.5 flex-shrink-0 w-4 h-4" />
                       {f}
                     </li>
@@ -104,7 +105,7 @@ const FeaturedProject = ({ project }) => {
               {project.slug && (
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium text-sm"
+                  className="btn-primary rounded-lg font-medium text-sm"
                 >
                   Read Full Case Study <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -124,7 +125,6 @@ const FeaturedProject = ({ project }) => {
                 </span>
               )}
             </div>
-
           </div>
         </div>
       </div>

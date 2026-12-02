@@ -13,12 +13,14 @@ const highlights = [
   {
     icon: UserCheck,
     title: "Direct with the founder",
-    description: "No account managers or hand-offs. You work with me from first brief to launch and support.",
+    description:
+      "No account managers or hand-offs. You work with me from first brief to launch and support.",
   },
   {
     icon: LayoutDashboard,
     title: "Websites and systems",
-    description: "Marketing sites, online shops and admin-backed dashboards, built to the same standard.",
+    description:
+      "Marketing sites, online shops and admin-backed dashboards, built to the same standard.",
   },
   {
     icon: Globe2,
@@ -51,15 +53,18 @@ const AboutHero = () => (
         </p>
 
         <h1 className="font-display text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] 2xl:text-[3.75rem] font-bold tracking-tight text-balance mb-4">
-          <span className="block text-text-light dark:text-text-dark">Web developer in {LOCATION.town},</span>
+          <span className="block text-text-light dark:text-text-dark">
+            Web developer in {LOCATION.town},
+          </span>
           <span className="block bg-gradient-to-r from-primary via-primary-light to-primary-dark dark:from-primary-light dark:via-primary dark:to-primary-dark bg-clip-text text-transparent">
             building for businesses across Kenya.
           </span>
         </h1>
 
         <p className="text-base sm:text-lg text-text-light/80 dark:text-text-dark/80 leading-relaxed max-w-xl mb-8">
-          GlimmerInk is a web studio run by Ehud Mwai. I design and build business websites, online shops
-          and management systems for clients who want a professional result and someone they can reach.
+          GlimmerInk is a web studio run by Ehud Mwai. I design and build business websites, online
+          shops and management systems for clients who want a professional result and someone they
+          can reach.
         </p>
 
         <dl className="grid grid-cols-4 max-w-xl rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/60 divide-x divide-gray-200 dark:divide-gray-800">
@@ -79,20 +84,28 @@ const AboutHero = () => (
       {/* At a glance panel */}
       <div className="relative min-w-0 animate-fade-left">
         <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl">
-          <div className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5" aria-hidden="true">
+          <div
+            className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5"
+            aria-hidden="true"
+          >
             <div className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-green-400/80" />
             </div>
-            <span className="font-mono text-[11px] text-text-light/65 dark:text-text-dark/60">at-a-glance.md</span>
+            <span className="font-mono text-[11px] text-text-light/65 dark:text-text-dark/60">
+              at-a-glance.md
+            </span>
           </div>
 
           <div className="p-5 sm:p-7 space-y-6">
             {highlights.map((item) => (
               <div key={item.title} className="flex items-start gap-4">
                 <div className="shrink-0 p-2.5 rounded-xl bg-primary/10 dark:bg-primary/20">
-                  <item.icon className="w-5 h-5 text-primary dark:text-primary-light" aria-hidden="true" />
+                  <item.icon
+                    className="w-5 h-5 text-primary dark:text-primary-light"
+                    aria-hidden="true"
+                  />
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900 dark:text-white">{item.title}</div>

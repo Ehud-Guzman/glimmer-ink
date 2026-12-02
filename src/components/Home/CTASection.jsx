@@ -41,7 +41,9 @@ const CodeBackground = () => {
           transition={{ duration: 20, repeat: Infinity, delay: item.delay, ease: "easeInOut" }}
         >
           {item.content.split("\n").map((line, i) => (
-            <div key={i} className="whitespace-pre">{line}</div>
+            <div key={i} className="whitespace-pre">
+              {line}
+            </div>
           ))}
         </motion.div>
       ))}
@@ -65,7 +67,7 @@ const CTASection = () => {
   return (
     <section className="relative py-20 md:py-32 2xl:py-40 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary-light/5 dark:from-primary/10 dark:via-transparent dark:to-primary-light/10" />
-      
+
       <CodeBackground />
 
       <div className="relative container-page">
@@ -84,7 +86,9 @@ const CTASection = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <span className="block text-text-light dark:text-text-dark">Need a website that feels</span>
+            <span className="block text-text-light dark:text-text-dark">
+              Need a website that feels
+            </span>
             <span className="bg-gradient-to-r from-primary via-primary-light to-primary-dark dark:from-primary-light dark:via-primary dark:to-primary-dark bg-clip-text text-transparent">
               polished, clear, and professional?
             </span>
@@ -97,9 +101,8 @@ const CTASection = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
           >
-            If you want a cleaner online presence, a stronger portfolio presentation, or a
-            custom interface concept, let’s map out the best next step for your project and
-            turn it into a{" "}
+            If you want a cleaner online presence, a stronger portfolio presentation, or a custom
+            interface concept, let’s map out the best next step for your project and turn it into a{" "}
             <span className="text-primary dark:text-primary-light font-semibold">
               focused digital experience
             </span>{" "}
@@ -109,7 +112,7 @@ const CTASection = () => {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
             <Link
               to="/contact"
-              className="relative px-8 py-4 bg-primary text-white rounded-lg font-semibold text-lg transition-all shadow-lg hover:shadow-xl"
+              className="btn-primary relative rounded-lg px-8 py-4 text-lg shadow-lg hover:shadow-xl"
               onMouseEnter={() => handleHover("start_project")}
               onClick={() => handleCTAClick("start_project")}
             >
@@ -118,7 +121,7 @@ const CTASection = () => {
 
             <Link
               to="/work"
-              className="px-8 py-4 border-2 border-primary text-primary dark:text-primary-light rounded-lg font-semibold text-lg hover:bg-primary/10 transition-all"
+              className="btn-outline border-2 border-primary px-8 py-4 text-primary text-lg hover:bg-primary/10 dark:text-primary-light"
               onMouseEnter={() => handleHover("see_examples")}
               onClick={() => handleCTAClick("see_examples")}
             >
@@ -133,7 +136,14 @@ const CTASection = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
           >
-            {["Business Websites", "Web Applications", "Business Systems", "E-Commerce", "UI/UX Design", "Ongoing Support"].map((tech, i) => (
+            {[
+              "Business Websites",
+              "Web Applications",
+              "Business Systems",
+              "E-Commerce",
+              "UI/UX Design",
+              "Ongoing Support",
+            ].map((tech, i) => (
               <motion.span
                 key={i}
                 className="px-4 py-2 rounded-lg text-sm border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300"

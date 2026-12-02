@@ -1,10 +1,5 @@
 // src/data/footerData.js
-import {
-  Instagram,
-  Twitter,
-  Dribbble,
-  Linkedin,
-} from "lucide-react";
+import { Instagram, Twitter, Dribbble, Linkedin } from "lucide-react";
 import { LOCATION, LOCATION_LABEL } from "./location";
 
 const footerStructure = {
@@ -14,8 +9,7 @@ const footerStructure = {
       secondary: "Ink",
       tagline: "Where Code meets imagination",
     },
-    description:
-      `Web design and development studio in ${LOCATION_LABEL}. Business websites, online shops and management systems for businesses across Kenya.`,
+    description: `Web design and development studio in ${LOCATION_LABEL}. Business websites, online shops and management systems for businesses across Kenya.`,
     cta: {
       text: "Start your project",
       url: "/contact",
@@ -34,7 +28,11 @@ const footerStructure = {
         { name: "Services", url: "/services", hoverEffect: "underline" },
         { name: "About", url: "/about", hoverEffect: "highlight" },
         { name: "Blog", url: "/blog", hoverEffect: "underline" },
-        { name: `Web Developer ${LOCATION.town}`, url: LOCATION.landingPath, hoverEffect: "underline" },
+        {
+          name: `Web Developer ${LOCATION.town}`,
+          url: LOCATION.landingPath,
+          hoverEffect: "underline",
+        },
         { name: "Contact", url: "/contact", hoverEffect: "arrow" },
       ],
     },

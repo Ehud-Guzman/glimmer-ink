@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/components/ui/SlashLink";
-import { ArrowRight, Check, CheckCircle2, Clock, Copy, ExternalLink, Monitor, MousePointerClick, ShieldCheck, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  ExternalLink,
+  Monitor,
+  MousePointerClick,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import SEOHead from "@/components/SEO/SEOHead";
 import SafeImage from "@/components/ui/SafeImage";
 import { demoProjects } from "@/data/developmentProjects";
@@ -30,9 +41,21 @@ const KIND = {
 };
 
 const reassurances = [
-  { icon: MousePointerClick, title: "Nothing to sign up for", text: "Sign-in is one tap, or a sample login shown on the demo itself." },
-  { icon: ShieldCheck, title: "Safe to explore", text: "Demos use invented data and are read-only, so you cannot break or change anything." },
-  { icon: Clock, title: "Opens in a new tab", text: "Some run on free hosting, so the first load after a quiet spell can be slow." },
+  {
+    icon: MousePointerClick,
+    title: "Nothing to sign up for",
+    text: "Sign-in is one tap, or a sample login shown on the demo itself.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Safe to explore",
+    text: "Demos use invented data and are read-only, so you cannot break or change anything.",
+  },
+  {
+    icon: Clock,
+    title: "Opens in a new tab",
+    text: "Some run on free hosting, so the first load after a quiet spell can be slow.",
+  },
 ];
 
 // Copies a sample login value. Clipboard access can be refused (older browsers,
@@ -64,9 +87,14 @@ const CopyButton = ({ value, label, demo }) => {
       {copied ? (
         <Check className="w-3.5 h-3.5 text-green-600 dark:text-green-400" aria-hidden="true" />
       ) : (
-        <Copy className="w-3.5 h-3.5 text-text-light/65 dark:text-text-dark/50" aria-hidden="true" />
+        <Copy
+          className="w-3.5 h-3.5 text-text-light/65 dark:text-text-dark/50"
+          aria-hidden="true"
+        />
       )}
-      <span className="sr-only" aria-live="polite">{copied ? "Copied" : ""}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Copied" : ""}
+      </span>
     </button>
   );
 };
@@ -79,10 +107,15 @@ const DemoRow = ({ project, index }) => {
   const host = project.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   const hasPhone = !!project.mobileImages?.length;
   const phone = hasPhone && view === "phone";
-  const images = phone ? project.mobileImages : project.images?.length ? project.images : [project.thumbnail];
+  const images = phone
+    ? project.mobileImages
+    : project.images?.length
+      ? project.images
+      : [project.thumbnail];
   const captions = phone ? project.mobileCaptions : project.imageCaptions;
   const caption = captions?.[active];
-  const open = (placement) => trackEvent("demo_open", { demo: project.slug, status: project.status, placement });
+  const open = (placement) =>
+    trackEvent("demo_open", { demo: project.slug, status: project.status, placement });
   const chooseView = (next) => {
     setView(next);
     setActive(0);
@@ -128,7 +161,10 @@ const DemoRow = ({ project, index }) => {
         )}
 
         <div className="relative">
-          <div className="absolute -inset-3 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-15" aria-hidden="true" />
+          <div
+            className="absolute -inset-3 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-15"
+            aria-hidden="true"
+          />
           {phone ? (
             <a
               href={project.url}
@@ -154,7 +190,10 @@ const DemoRow = ({ project, index }) => {
               aria-label={`Open the ${project.title} demo in a new tab`}
               className="relative block overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-2xl"
             >
-              <span className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5" aria-hidden="true">
+              <span
+                className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5"
+                aria-hidden="true"
+              >
                 <span className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
@@ -176,7 +215,10 @@ const DemoRow = ({ project, index }) => {
 
         {images.length > 1 && (
           <div className="mt-5">
-            <p className="min-h-[1.25rem] mb-3 text-center font-mono text-xs uppercase tracking-wider text-text-muted dark:text-gray-400" aria-live="polite">
+            <p
+              className="min-h-[1.25rem] mb-3 text-center font-mono text-xs uppercase tracking-wider text-text-muted dark:text-gray-400"
+              aria-live="polite"
+            >
               {caption ?? `Screen ${active + 1} of ${images.length}`}
             </p>
             <div
@@ -214,10 +256,15 @@ const DemoRow = ({ project, index }) => {
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
           {kind.badge}
         </p>
-        <h2 id={`demo-${project.slug}`} className="font-display text-3xl md:text-4xl font-bold mb-3 text-text-light dark:text-text-dark">
+        <h2
+          id={`demo-${project.slug}`}
+          className="font-display text-3xl md:text-4xl font-bold mb-3 text-text-light dark:text-text-dark"
+        >
           {project.title}
         </h2>
-        <p className="text-text-light/75 dark:text-text-dark/75 leading-relaxed mb-5">{project.description}</p>
+        <p className="text-text-light/75 dark:text-text-dark/75 leading-relaxed mb-5">
+          {project.description}
+        </p>
 
         {guide ? (
           <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/60 p-5 mb-6">
@@ -225,7 +272,9 @@ const DemoRow = ({ project, index }) => {
               How to try it
             </h3>
             {guide.access && (
-              <p className="text-sm text-text-light/65 dark:text-text-dark/60 mb-4">{guide.access}</p>
+              <p className="text-sm text-text-light/65 dark:text-text-dark/60 mb-4">
+                {guide.access}
+              </p>
             )}
 
             <ul className="space-y-3">
@@ -235,7 +284,8 @@ const DemoRow = ({ project, index }) => {
                     {r.role}
                   </span>
                   <p className="text-sm text-text-light/80 dark:text-text-dark/80 leading-relaxed">
-                    {r.action} <span className="text-text-light/65 dark:text-text-dark/60">{r.detail}</span>
+                    {r.action}{" "}
+                    <span className="text-text-light/65 dark:text-text-dark/60">{r.detail}</span>
                   </p>
                 </li>
               ))}
@@ -248,16 +298,27 @@ const DemoRow = ({ project, index }) => {
                 </p>
                 <ul className="space-y-2">
                   {guide.samples.map((m) => (
-                    <li key={m.id} className="rounded-xl bg-gray-50 dark:bg-gray-950/60 px-3 py-2.5">
+                    <li
+                      key={m.id}
+                      className="rounded-xl bg-gray-50 dark:bg-gray-950/60 px-3 py-2.5"
+                    >
                       <p className="text-sm font-semibold">
-                        {m.name} <span className="font-normal text-text-light/65 dark:text-text-dark/60">· {m.status}</span>
+                        {m.name}{" "}
+                        <span className="font-normal text-text-light/65 dark:text-text-dark/60">
+                          · {m.status}
+                        </span>
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-text-light/65 dark:text-text-dark/60">
                         <span className="inline-flex items-center gap-1.5">
                           ID <CopyButton value={m.id} label={`${m.name} ID`} demo={project.slug} />
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          Phone <CopyButton value={m.phone} label={`${m.name} phone`} demo={project.slug} />
+                          Phone{" "}
+                          <CopyButton
+                            value={m.phone}
+                            label={`${m.name} phone`}
+                            demo={project.slug}
+                          />
                         </span>
                       </p>
                     </li>
@@ -280,8 +341,14 @@ const DemoRow = ({ project, index }) => {
         {!!project.features?.length && guide && (
           <ul className="space-y-2 mb-6">
             {project.features.slice(0, 3).map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5 text-sm text-text-light/80 dark:text-text-dark/80">
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+              <li
+                key={feature}
+                className="flex items-start gap-2.5 text-sm text-text-light/80 dark:text-text-dark/80"
+              >
+                <CheckCircle2
+                  className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light"
+                  aria-hidden="true"
+                />
                 {feature}
               </li>
             ))}
@@ -294,7 +361,7 @@ const DemoRow = ({ project, index }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => open("button")}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/20 hover:bg-primary-dark transition-colors"
+            className="btn-primary shadow-lg shadow-primary/20"
           >
             {kind.button} <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -303,7 +370,10 @@ const DemoRow = ({ project, index }) => {
             className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-gray-300 dark:border-gray-700 font-semibold text-text-light dark:text-text-dark hover:border-primary transition-colors"
           >
             Read the case study
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight
+              className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
@@ -347,7 +417,8 @@ const Demos = () => {
                 "linear-gradient(to right, rgba(100,116,139,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.13) 1px, transparent 1px)",
               backgroundSize: "44px 44px",
               maskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
             }}
           />
         </div>
@@ -358,21 +429,33 @@ const Demos = () => {
             Demos
           </p>
           <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-bold font-display leading-[1.1] tracking-tight text-balance mb-4">
-            Try the work, <span className="text-primary dark:text-primary-light">don&apos;t just look at it.</span>
+            Try the work,{" "}
+            <span className="text-primary dark:text-primary-light">
+              don&apos;t just look at it.
+            </span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-text-muted dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
-            Screenshots only show so much. These are working builds you can open and click through, with sample data, so you can see how a custom system behaves before you commission one.
+            Screenshots only show so much. These are working builds you can open and click through,
+            with sample data, so you can see how a custom system behaves before you commission one.
           </p>
 
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {reassurances.map((item) => {
               const Icon = item.icon;
               return (
-                <li key={item.title} className="flex items-start gap-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/60 p-4">
-                  <Icon className="w-5 h-5 mt-0.5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+                <li
+                  key={item.title}
+                  className="flex items-start gap-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/60 p-4"
+                >
+                  <Icon
+                    className="w-5 h-5 mt-0.5 shrink-0 text-primary dark:text-primary-light"
+                    aria-hidden="true"
+                  />
                   <div className="min-w-0">
                     <p className="text-sm font-semibold">{item.title}</p>
-                    <p className="mt-1 text-sm text-text-muted dark:text-gray-400 leading-relaxed">{item.text}</p>
+                    <p className="mt-1 text-sm text-text-muted dark:text-gray-400 leading-relaxed">
+                      {item.text}
+                    </p>
                   </div>
                 </li>
               );
@@ -392,15 +475,15 @@ const Demos = () => {
       <section className="pb-12 md:pb-16">
         <div className="container-page max-w-6xl">
           <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Want a system like this for your business?</h2>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
+              Want a system like this for your business?
+            </h2>
             <p className="text-gray-300 max-w-xl mx-auto mb-7">
-              Tell me how you run things today and I&apos;ll reply with honest advice and a clear quote in KES.
+              Tell me how you run things today and I&apos;ll reply with honest advice and a clear
+              quote in KES.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-              >
+              <Link to="/contact" className="btn-primary px-7">
                 Start a project <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a

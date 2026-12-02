@@ -6,12 +6,15 @@ import { developmentProjects } from "@/data/developmentProjects";
 import { blogPosts } from "@/data/blogPosts";
 import { LOCATION, LOCATION_LABEL } from "@/data/location";
 import FestiveSwitch from "@/components/Season/FestiveSwitch";
+import { reopenConsent } from "@/utils/consent";
 
 const linkClass =
   "text-sm text-text-light/70 dark:text-text-dark/70 hover:text-primary dark:hover:text-primary-light transition-colors";
 
 const Heading = ({ children }) => (
-  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-4">{children}</h3>
+  <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-4">
+    {children}
+  </h3>
 );
 
 // Real clients first (live, then in progress); concept builds and sample-data demos are left out.
@@ -46,29 +49,26 @@ const Footer = () => {
               aria-label="GlimmerInk Creations home"
               className="inline-flex rounded-xl bg-white px-2 py-1 -ml-2"
             >
-              <span className="relative inline-flex">
-                <img
-                  src="/images/logo-blue.webp"
-                  alt="GlimmerInk Creations logo"
-                  width="280"
-                  height="121"
-                  loading="lazy"
-                  className="h-12 w-auto object-contain"
-                />
-                <span className="season-hat" aria-hidden="true" />
-              </span>
+              <img
+                src="/images/logo-blue.webp"
+                alt="GlimmerInk Creations logo"
+                width="280"
+                height="121"
+                loading="lazy"
+                className="h-12 w-auto object-contain"
+              />
             </Link>
 
             <p className="mt-4 text-sm leading-relaxed text-text-light/70 dark:text-text-dark/70 max-w-sm">
               {brand.description}
             </p>
 
-            <Link
-              to={brand.cta.url}
-              className="group mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors"
-            >
+            <Link to={brand.cta.url} className="group btn-primary mt-6 px-5 py-2.5 text-sm">
               {brand.cta.text}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 
@@ -116,7 +116,10 @@ const Footer = () => {
             <ul className="space-y-3">
               {latestPosts.map((post) => (
                 <li key={post.slug}>
-                  <Link to={`/blog/${post.slug}`} className={`${linkClass} line-clamp-3 leading-snug`}>
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className={`${linkClass} line-clamp-3 leading-snug`}
+                  >
                     {post.title}
                   </Link>
                 </li>
@@ -134,13 +137,19 @@ const Footer = () => {
             <Heading>Contact</Heading>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="mailto:nyamuehud@gmail.com" className={`${linkClass} inline-flex items-center gap-2.5 break-all`}>
+                <a
+                  href="mailto:nyamuehud@gmail.com"
+                  className={`${linkClass} inline-flex items-center gap-2.5 break-all`}
+                >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   nyamuehud@gmail.com
                 </a>
               </li>
               <li>
-                <a href="tel:+254746527253" className={`${linkClass} inline-flex items-center gap-2.5`}>
+                <a
+                  href="tel:+254746527253"
+                  className={`${linkClass} inline-flex items-center gap-2.5`}
+                >
                   <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                   +254 746 527 253
                 </a>
@@ -164,7 +173,9 @@ const Footer = () => {
                 <Clock className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                 <span>
                   Mon–Fri, 8AM–5PM EAT
-                  <span className="block text-xs text-text-light/65 dark:text-text-dark/50">Replies within 24 hours</span>
+                  <span className="block text-xs text-text-light/65 dark:text-text-dark/50">
+                    Replies within 24 hours
+                  </span>
                 </span>
               </li>
             </ul>
@@ -192,9 +203,19 @@ const Footer = () => {
         <div className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-text-light/65 dark:text-text-dark/55">
           <p>© {year} GlimmerInk Creations. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <Link to="/privacy" className="text-text-light/65 dark:text-text-dark/55 hover:text-primary dark:hover:text-primary-light transition-colors">
+            <Link
+              to="/privacy"
+              className="text-text-light/65 dark:text-text-dark/55 hover:text-primary dark:hover:text-primary-light transition-colors"
+            >
               Privacy Policy
             </Link>
+            <button
+              type="button"
+              onClick={reopenConsent}
+              className="text-text-light/65 dark:text-text-dark/55 hover:text-primary dark:hover:text-primary-light transition-colors"
+            >
+              Analytics settings
+            </button>
             <FestiveSwitch />
             <p>Web design and development in {LOCATION_LABEL}</p>
           </div>

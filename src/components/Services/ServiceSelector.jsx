@@ -17,8 +17,7 @@ const ServiceSelector = () => {
   const [budget, setBudget] = useState("starter");
   const { offer } = useSeason();
 
-  const isIncluded = (featureId) =>
-    !!selectedService?.includedFeatures?.includes(featureId);
+  const isIncluded = (featureId) => !!selectedService?.includedFeatures?.includes(featureId);
 
   const toggleFeature = (id) => {
     if (isIncluded(id)) return; // already priced into the base — nothing to toggle
@@ -87,11 +86,10 @@ const ServiceSelector = () => {
           </span>
         </div>
 
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Estimate Your Project
-        </h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Estimate Your Project</h2>
         <p className="text-gray-600 dark:text-gray-300">
-          A starting point for the conversation — your fixed quote comes after we scope the details together.
+          A starting point for the conversation — your fixed quote comes after we scope the details
+          together.
         </p>
       </div>
 
@@ -221,10 +219,14 @@ const ServiceSelector = () => {
 
             {offer?.kind === "discount" && estimate > 0 && (
               <div className="mb-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-100">
-                <Gift className="h-4 w-4 shrink-0 text-red-600 dark:text-red-300" aria-hidden="true" />
+                <Gift
+                  className="h-4 w-4 shrink-0 text-red-600 dark:text-red-300"
+                  aria-hidden="true"
+                />
                 <p>
                   <strong className="font-semibold">
-                    With the festive offer (−{offer.percent}%): KES {formatNumber(applyOffer(estimate, offer))}
+                    With the festive offer (−{offer.percent}%): KES{" "}
+                    {formatNumber(applyOffer(estimate, offer))}
                   </strong>{" "}
                   until {offer.until}.
                 </p>
@@ -238,10 +240,7 @@ const ServiceSelector = () => {
               <p className={`text-sm ${budgetFeedback.tone}`}>{budgetFeedback.message}</p>
             </div>
 
-            <Link
-              to="/contact"
-              className="w-full py-3 bg-primary text-white font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-primary-dark transition-colors"
-            >
+            <Link to="/contact" className="btn-primary w-full rounded-lg py-3">
               Get Detailed Quote
               <ArrowRight className="w-4 h-4" />
             </Link>

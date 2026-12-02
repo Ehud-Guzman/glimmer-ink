@@ -34,7 +34,11 @@ export default function MobileMenu({ isOpen, toggleMenu, closeMenu, toggleTheme 
   // The menu is portalled into <body>, which the server cannot render. React
   // reports false while hydrating (matching the server's empty output) and true
   // right after, so the portal appears without breaking hydration.
-  const canUsePortal = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const canUsePortal = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  );
 
   const doClose = closeMenu || toggleMenu;
   const onQuoteClick = useQuoteClick();
@@ -63,17 +67,19 @@ export default function MobileMenu({ isOpen, toggleMenu, closeMenu, toggleTheme 
       >
         {/* Top bar: logo, theme, close */}
         <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 dark:border-gray-800">
-          <Link to="/" onClick={doClose} aria-label="GlimmerInk Creations home" className="flex rounded-xl dark:bg-white dark:px-2 dark:py-1">
-            <span className="relative inline-flex">
-              <img
-                src="/images/logo-blue.webp"
-                alt="GlimmerInk Creations"
-                width="280"
-                height="121"
-                className="h-10 w-auto object-contain"
-              />
-              <span className="season-hat" aria-hidden="true" />
-            </span>
+          <Link
+            to="/"
+            onClick={doClose}
+            aria-label="GlimmerInk Creations home"
+            className="flex rounded-xl dark:bg-white dark:px-2 dark:py-1"
+          >
+            <img
+              src="/images/logo-blue.webp"
+              alt="GlimmerInk Creations"
+              width="280"
+              height="121"
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           <div className="flex items-center gap-2">
@@ -111,9 +117,15 @@ export default function MobileMenu({ isOpen, toggleMenu, closeMenu, toggleTheme 
                 <>
                   {item.name}
                   {isActive ? (
-                    <span className="h-2 w-2 rounded-full bg-primary dark:bg-primary-light" aria-hidden="true" />
+                    <span
+                      className="h-2 w-2 rounded-full bg-primary dark:bg-primary-light"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <ArrowRight className="w-4 h-4 text-gray-300 dark:text-gray-700" aria-hidden="true" />
+                    <ArrowRight
+                      className="w-4 h-4 text-gray-300 dark:text-gray-700"
+                      aria-hidden="true"
+                    />
                   )}
                 </>
               )}
@@ -129,7 +141,7 @@ export default function MobileMenu({ isOpen, toggleMenu, closeMenu, toggleTheme 
               doClose();
               onQuoteClick(event);
             }}
-            className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/20 hover:bg-primary-dark transition-colors"
+            className="btn-primary px-5 py-3.5 text-base shadow-lg shadow-primary/20"
           >
             Get a Quote
             <OfferBadge inline />

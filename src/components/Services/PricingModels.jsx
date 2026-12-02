@@ -16,11 +16,7 @@ const PricingModels = () => {
         "One round of revisions",
         "30 days post-launch support",
       ],
-      notIncluded: [
-        "Major scope changes",
-        "Ongoing maintenance",
-        "New feature additions",
-      ],
+      notIncluded: ["Major scope changes", "Ongoing maintenance", "New feature additions"],
       bestFor: "Websites & systems with clear requirements",
     },
     {
@@ -36,11 +32,7 @@ const PricingModels = () => {
         "Flexible feature adjustments",
         "Monthly strategy check-ins",
       ],
-      notIncluded: [
-        "Large system builds",
-        "Complete redesigns",
-        "24/7 support",
-      ],
+      notIncluded: ["Large system builds", "Complete redesigns", "24/7 support"],
       bestFor: "Growing businesses & platforms",
       popular: true,
     },
@@ -56,11 +48,7 @@ const PricingModels = () => {
         "Audits & debugging",
         "Weekly summaries",
       ],
-      notIncluded: [
-        "Guaranteed availability",
-        "Project management",
-        "Long-term planning",
-      ],
+      notIncluded: ["Guaranteed availability", "Project management", "Long-term planning"],
       bestFor: "Small tasks & consultations",
     },
   ];
@@ -87,9 +75,7 @@ const PricingModels = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               className={`relative rounded-2xl p-6 bg-white dark:bg-gray-800 border-2 ${
-                model.popular
-                  ? "border-primary shadow-xl"
-                  : "border-gray-200 dark:border-gray-700"
+                model.popular ? "border-primary shadow-xl" : "border-gray-200 dark:border-gray-700"
               }`}
             >
               {model.popular && (
@@ -103,9 +89,7 @@ const PricingModels = () => {
                   <Icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">{model.name}</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-3">
-                  {model.description}
-                </p>
+                <p className="text-gray-600 dark:text-gray-300 mb-3">{model.description}</p>
                 <div className="text-2xl font-bold text-primary dark:text-primary-light">
                   {model.price}
                 </div>

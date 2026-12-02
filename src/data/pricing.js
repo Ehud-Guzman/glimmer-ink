@@ -1,12 +1,54 @@
 // Pricing data for the /services cost estimator and the KES Offer structured
 // data. Kept free of JSX so the prerender script can import it in Node too.
 export const servicePricing = [
-  { id: "static", label: "Website (Frontend Only)", description: "Static business or portfolio website", basePrice: 20000, timeline: 2, includedFeatures: [] },
-  { id: "fullstack", label: "Website (Frontend + Backend)", description: "Dynamic site with forms, CMS or admin panel", basePrice: 40000, timeline: 3, includedFeatures: ["admin"] },
-  { id: "saas", label: "SaaS MVP", description: "Core features to validate your idea", basePrice: 150000, timeline: 6, includedFeatures: ["admin", "api"] },
-  { id: "saas-pro", label: "SaaS Pro", description: "Advanced SaaS with scaling in mind", basePrice: 300000, timeline: 9, includedFeatures: ["admin", "api"] },
-  { id: "mobile", label: "Mobile App", description: "Android / cross-platform mobile app", basePrice: 70000, timeline: 6, includedFeatures: [] },
-  { id: "system", label: "Custom System", description: "School, business or internal management system", basePrice: 100000, timeline: 6, includedFeatures: ["admin"] },
+  {
+    id: "static",
+    label: "Website (Frontend Only)",
+    description: "Static business or portfolio website",
+    basePrice: 20000,
+    timeline: 2,
+    includedFeatures: [],
+  },
+  {
+    id: "fullstack",
+    label: "Website (Frontend + Backend)",
+    description: "Dynamic site with forms, CMS or admin panel",
+    basePrice: 40000,
+    timeline: 3,
+    includedFeatures: ["admin"],
+  },
+  {
+    id: "saas",
+    label: "SaaS MVP",
+    description: "Core features to validate your idea",
+    basePrice: 150000,
+    timeline: 6,
+    includedFeatures: ["admin", "api"],
+  },
+  {
+    id: "saas-pro",
+    label: "SaaS Pro",
+    description: "Advanced SaaS with scaling in mind",
+    basePrice: 300000,
+    timeline: 9,
+    includedFeatures: ["admin", "api"],
+  },
+  {
+    id: "mobile",
+    label: "Mobile App",
+    description: "Android / cross-platform mobile app",
+    basePrice: 70000,
+    timeline: 6,
+    includedFeatures: [],
+  },
+  {
+    id: "system",
+    label: "Custom System",
+    description: "School, business or internal management system",
+    basePrice: 100000,
+    timeline: 6,
+    includedFeatures: ["admin"],
+  },
 ];
 
 export const featurePricing = [

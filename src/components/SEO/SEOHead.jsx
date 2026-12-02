@@ -39,15 +39,60 @@ const SEOHead = ({
 
     document.title = pageTitle;
 
-    upsertMeta({ selector: `meta[name="description"]`, createTag: "meta", attributes: { name: "description" }, content: description });
-    upsertMeta({ selector: `meta[name="robots"]`, createTag: "meta", attributes: { name: "robots" }, content: noIndex ? "noindex, follow" : "index, follow" });
-    upsertMeta({ selector: `meta[property="og:title"]`, createTag: "meta", attributes: { property: "og:title" }, content: pageTitle });
-    upsertMeta({ selector: `meta[property="og:description"]`, createTag: "meta", attributes: { property: "og:description" }, content: description });
-    upsertMeta({ selector: `meta[property="og:url"]`, createTag: "meta", attributes: { property: "og:url" }, content: canonicalUrl });
-    upsertMeta({ selector: `meta[property="og:image"]`, createTag: "meta", attributes: { property: "og:image" }, content: image });
-    upsertMeta({ selector: `meta[name="twitter:title"]`, createTag: "meta", attributes: { name: "twitter:title" }, content: pageTitle });
-    upsertMeta({ selector: `meta[name="twitter:description"]`, createTag: "meta", attributes: { name: "twitter:description" }, content: description });
-    upsertMeta({ selector: `meta[name="twitter:image"]`, createTag: "meta", attributes: { name: "twitter:image" }, content: image });
+    upsertMeta({
+      selector: `meta[name="description"]`,
+      createTag: "meta",
+      attributes: { name: "description" },
+      content: description,
+    });
+    upsertMeta({
+      selector: `meta[name="robots"]`,
+      createTag: "meta",
+      attributes: { name: "robots" },
+      content: noIndex ? "noindex, follow" : "index, follow",
+    });
+    upsertMeta({
+      selector: `meta[property="og:title"]`,
+      createTag: "meta",
+      attributes: { property: "og:title" },
+      content: pageTitle,
+    });
+    upsertMeta({
+      selector: `meta[property="og:description"]`,
+      createTag: "meta",
+      attributes: { property: "og:description" },
+      content: description,
+    });
+    upsertMeta({
+      selector: `meta[property="og:url"]`,
+      createTag: "meta",
+      attributes: { property: "og:url" },
+      content: canonicalUrl,
+    });
+    upsertMeta({
+      selector: `meta[property="og:image"]`,
+      createTag: "meta",
+      attributes: { property: "og:image" },
+      content: image,
+    });
+    upsertMeta({
+      selector: `meta[name="twitter:title"]`,
+      createTag: "meta",
+      attributes: { name: "twitter:title" },
+      content: pageTitle,
+    });
+    upsertMeta({
+      selector: `meta[name="twitter:description"]`,
+      createTag: "meta",
+      attributes: { name: "twitter:description" },
+      content: description,
+    });
+    upsertMeta({
+      selector: `meta[name="twitter:image"]`,
+      createTag: "meta",
+      attributes: { name: "twitter:image" },
+      content: image,
+    });
 
     let canonical = document.head.querySelector(`link[rel="canonical"]`);
     if (!canonical) {

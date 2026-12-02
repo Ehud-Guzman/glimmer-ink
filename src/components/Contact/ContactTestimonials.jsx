@@ -28,7 +28,9 @@ const ContactTestimonials = ({
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
           {eyebrow}
         </p>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{title}</h2>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+          {title}
+        </h2>
       </div>
 
       <div className="relative max-w-3xl mx-auto">
@@ -38,7 +40,10 @@ const ContactTestimonials = ({
           animate={{ opacity: 1, x: 0 }}
           className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-lg"
         >
-          <Quote className="w-9 h-9 text-primary/25 dark:text-primary-light/25 mb-4" aria-hidden="true" />
+          <Quote
+            className="w-9 h-9 text-primary/25 dark:text-primary-light/25 mb-4"
+            aria-hidden="true"
+          />
 
           <blockquote className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
             &ldquo;{active.content}&rdquo;
@@ -47,7 +52,9 @@ const ContactTestimonials = ({
           <figcaption>
             <div className="font-bold text-gray-900 dark:text-white">{active.name}</div>
             <div className="text-gray-600 dark:text-gray-400 text-sm">{active.role}</div>
-            <div className="text-primary dark:text-primary-light text-sm font-medium mt-1">{active.project}</div>
+            <div className="text-primary dark:text-primary-light text-sm font-medium mt-1">
+              {active.project}
+            </div>
           </figcaption>
         </motion.figure>
 
@@ -68,7 +75,9 @@ const ContactTestimonials = ({
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Go to testimonial from ${t.name}`}
                   className={`h-2 rounded-full transition-all ${
-                    activeIndex === index ? "bg-primary dark:bg-primary-light w-6" : "bg-gray-300 dark:bg-gray-600 w-2"
+                    activeIndex === index
+                      ? "bg-primary dark:bg-primary-light w-6"
+                      : "bg-gray-300 dark:bg-gray-600 w-2"
                   }`}
                 />
               ))}

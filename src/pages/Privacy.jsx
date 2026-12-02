@@ -50,7 +50,9 @@ const sections = [
   {
     title: "Who we share it with",
     blocks: [
-      { p: "We use a small number of service providers to run the site. They process information only to provide their service:" },
+      {
+        p: "We use a small number of service providers to run the site. They process information only to provide their service:",
+      },
       {
         list: [
           "EmailJS, which delivers your contact form message to our email inbox",
@@ -107,7 +109,9 @@ const sections = [
   {
     title: "Changes to this policy",
     blocks: [
-      { p: `We may update this policy from time to time. The date at the top shows when it was last changed.` },
+      {
+        p: `We may update this policy from time to time. The date at the top shows when it was last changed.`,
+      },
     ],
   },
   {
@@ -129,8 +133,12 @@ const Privacy = () => (
         <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
         Legal
       </p>
-      <h1 className="font-display text-[2rem] sm:text-5xl font-bold leading-[1.1] tracking-tight mb-3">Privacy Policy</h1>
-      <p className="text-sm text-text-light/65 dark:text-text-dark/60 mb-10">Last updated: {UPDATED}</p>
+      <h1 className="font-display text-[2rem] sm:text-5xl font-bold leading-[1.1] tracking-tight mb-3">
+        Privacy Policy
+      </h1>
+      <p className="text-sm text-text-light/65 dark:text-text-dark/60 mb-10">
+        Last updated: {UPDATED}
+      </p>
 
       <div className="space-y-10">
         {sections.map((section) => (
@@ -141,13 +149,21 @@ const Privacy = () => (
                 <div key={index}>
                   {block.h && <h3 className="font-semibold mb-1">{block.h}</h3>}
                   {block.p && (
-                    <p className="text-text-light/80 dark:text-text-dark/80 leading-relaxed">{block.p}</p>
+                    <p className="text-text-light/80 dark:text-text-dark/80 leading-relaxed">
+                      {block.p}
+                    </p>
                   )}
                   {block.list && (
                     <ul className="space-y-2 pl-1">
                       {block.list.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-text-light/80 dark:text-text-dark/80">
-                          <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-text-light/80 dark:text-text-dark/80"
+                        >
+                          <span
+                            className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0"
+                            aria-hidden="true"
+                          />
                           {item}
                         </li>
                       ))}

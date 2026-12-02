@@ -38,8 +38,8 @@ const ContactHero = () => (
       </h1>
 
       <p className="text-base sm:text-lg text-text-light/80 dark:text-text-dark/80 leading-relaxed max-w-2xl mb-6">
-        A business website, an online shop or a management system: share a few details below and I&apos;ll
-        reply with honest advice, a timeline and a price in KES.
+        A business website, an online shop or a management system: share a few details below and
+        I&apos;ll reply with honest advice, a timeline and a price in KES.
       </p>
 
       <ul className="flex flex-wrap gap-2">
@@ -48,7 +48,10 @@ const ContactHero = () => (
             key={fact.label}
             className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/60 px-3 py-1.5 text-xs sm:text-sm font-medium text-text-light/90 dark:text-text-dark/90"
           >
-            <fact.icon className="h-3.5 w-3.5 text-primary dark:text-primary-light" aria-hidden="true" />
+            <fact.icon
+              className="h-3.5 w-3.5 text-primary dark:text-primary-light"
+              aria-hidden="true"
+            />
             {fact.label}
           </li>
         ))}

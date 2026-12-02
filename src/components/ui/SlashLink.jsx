@@ -17,8 +17,12 @@ const withSlash = (to) => {
   return to;
 };
 
-export const Link = forwardRef(({ to, ...props }, ref) => <RouterLink ref={ref} to={withSlash(to)} {...props} />);
+export const Link = forwardRef(({ to, ...props }, ref) => (
+  <RouterLink ref={ref} to={withSlash(to)} {...props} />
+));
 Link.displayName = "Link";
 
-export const NavLink = forwardRef(({ to, ...props }, ref) => <RouterNavLink ref={ref} to={withSlash(to)} {...props} />);
+export const NavLink = forwardRef(({ to, ...props }, ref) => (
+  <RouterNavLink ref={ref} to={withSlash(to)} {...props} />
+));
 NavLink.displayName = "NavLink";

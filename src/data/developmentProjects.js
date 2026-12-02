@@ -196,12 +196,7 @@ export const developmentProjects = [
     fullImage: "/images/websites/vittorios1.jpeg",
     url: "https://vittoriostrades.com/",
     stack: ["React", "Tailwind CSS"],
-    features: [
-      "Product catalog",
-      "Filters",
-      "Contact and inquiry form",
-      "Mobile-first layout",
-    ],
+    features: ["Product catalog", "Filters", "Contact and inquiry form", "Mobile-first layout"],
     challenge:
       "Vittorios Trades needed a credible digital storefront for their commodity trading business — buyers researching suppliers online had nothing to find.",
     solution:
@@ -364,7 +359,8 @@ export const developmentProjects = [
               {
                 role: "Admin",
                 action: "Tap “Explore as Admin” on the demo's home page.",
-                detail: "Members, finance, fines, minutes, reports and the audit trail, all with data.",
+                detail:
+                  "Members, finance, fines, minutes, reports and the audit trail, all with data.",
               },
               {
                 role: "Treasurer",
@@ -379,7 +375,12 @@ export const developmentProjects = [
             ],
             samples: [
               { name: "Amina Wekesa", status: "Up to date", id: "30010001", phone: "0700100001" },
-              { name: "Esther Naliaka", status: "Behind on contributions", id: "30010005", phone: "0700100005" },
+              {
+                name: "Esther Naliaka",
+                status: "Behind on contributions",
+                id: "30010005",
+                phone: "0700100005",
+              },
             ],
             tip: "Try saving anything, such as logging a payment. It is a read-only demo, so a message appears and nothing is changed.",
             note: "It runs on free hosting, so the first load after a quiet spell can take up to a minute.",
@@ -454,7 +455,8 @@ export const developmentProjects = [
               {
                 role: "School Admin",
                 action: "Tap “Explore as School Admin”.",
-                detail: "The whole school: students, attendance, exams, results, fees, reports and settings.",
+                detail:
+                  "The whole school: students, attendance, exams, results, fees, reports and settings.",
               },
               {
                 role: "Teacher",

@@ -171,7 +171,9 @@ const ServicesGallery = ({ mode = "full" }) => {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            {mode === "home" ? "More work from the portfolio" : developmentData.title || "Portfolio"}
+            {mode === "home"
+              ? "More work from the portfolio"
+              : developmentData.title || "Portfolio"}
           </motion.h2>
 
           <motion.p
@@ -183,7 +185,8 @@ const ServicesGallery = ({ mode = "full" }) => {
           >
             {mode === "home"
               ? "Websites and systems for hospitality and trading clients, plus concept builds that show how I approach new problems."
-              : developmentData.description || "A selection of my work across web, systems, and apps."}
+              : developmentData.description ||
+                "A selection of my work across web, systems, and apps."}
           </motion.p>
         </div>
 
@@ -307,7 +310,7 @@ const ServicesGallery = ({ mode = "full" }) => {
                       {project.slug && (
                         <Link
                           to={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-dark transition-colors"
+                          className="btn-primary rounded-full px-4 py-2 font-medium text-sm"
                         >
                           View case study
                           <ArrowRight size={16} />
@@ -394,9 +397,7 @@ const ServicesGallery = ({ mode = "full" }) => {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
                     <div className="p-4 w-full">
-                      <h3 className="text-white font-bold text-lg truncate">
-                        {category.name}
-                      </h3>
+                      <h3 className="text-white font-bold text-lg truncate">{category.name}</h3>
                       <p className="text-gray-300 text-sm mt-1">
                         {category.projects?.length || 0} projects
                       </p>
@@ -422,7 +423,7 @@ const ServicesGallery = ({ mode = "full" }) => {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 px-6 py-3 bg-primary hover:bg-primary-dark rounded-xl text-white font-medium transition-colors"
+                  className="btn-primary mt-4 font-medium"
                 >
                   Clear Search
                 </button>
@@ -714,9 +715,7 @@ const ServicesGallery = ({ mode = "full" }) => {
 
             <div className="max-w-6xl w-full h-full flex flex-col">
               <div className="text-center mb-4">
-                <h3 className="text-2xl font-bold text-white">
-                  {lightboxProject.title}
-                </h3>
+                <h3 className="text-2xl font-bold text-white">{lightboxProject.title}</h3>
                 <p className="text-gray-300">
                   {currentImageIndex + 1} of {lightboxProject.images.length}
                 </p>
@@ -756,9 +755,7 @@ const ServicesGallery = ({ mode = "full" }) => {
                     type="button"
                     onClick={() => setCurrentImageIndex(idx)}
                     className={`w-3 h-3 rounded-full transition-colors ${
-                      idx === currentImageIndex
-                        ? "bg-primary"
-                        : "bg-gray-600 hover:bg-gray-500"
+                      idx === currentImageIndex ? "bg-primary" : "bg-gray-600 hover:bg-gray-500"
                     }`}
                     aria-label={`Go to image ${idx + 1}`}
                   />

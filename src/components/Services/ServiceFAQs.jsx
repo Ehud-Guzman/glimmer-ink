@@ -4,7 +4,10 @@ import { motion, AnimatePresence } from "@/utils/motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { serviceFaqs } from "@/data/faqs";
 
-const ServiceFAQs = ({ faqs = serviceFaqs, subtitle = "Get answers to common questions about the development process and services" }) => {
+const ServiceFAQs = ({
+  faqs = serviceFaqs,
+  subtitle = "Get answers to common questions about the development process and services",
+}) => {
   const FAQS = faqs;
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -24,9 +27,7 @@ const ServiceFAQs = ({ faqs = serviceFaqs, subtitle = "Get answers to common que
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
           Frequently Asked Questions
         </h2>
-        <p className="text-gray-600 dark:text-gray-300">
-          {subtitle}
-        </p>
+        <p className="text-gray-600 dark:text-gray-300">{subtitle}</p>
       </div>
 
       <div className="space-y-4">
@@ -41,9 +42,7 @@ const ServiceFAQs = ({ faqs = serviceFaqs, subtitle = "Get answers to common que
               aria-expanded={openIndex === index}
               className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
             >
-              <span className="font-semibold text-gray-900 dark:text-white">
-                {faq.question}
-              </span>
+              <span className="font-semibold text-gray-900 dark:text-white">{faq.question}</span>
               <motion.div
                 animate={{ rotate: openIndex === index ? 180 : 0 }}
                 transition={{ duration: 0.2 }}
@@ -63,9 +62,7 @@ const ServiceFAQs = ({ faqs = serviceFaqs, subtitle = "Get answers to common que
                   className="overflow-hidden"
                 >
                   <div className="px-6 pb-4">
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                      {faq.answer}
-                    </p>
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
                   </div>
                 </motion.div>
               )}
@@ -78,10 +75,7 @@ const ServiceFAQs = ({ faqs = serviceFaqs, subtitle = "Get answers to common que
         <p className="text-gray-600 dark:text-gray-300 mb-4">
           Didn't find what you're looking for?
         </p>
-        <Link
-          to="/contact"
-          className="inline-block px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300"
-        >
+        <Link to="/contact" className="btn-primary rounded-lg">
           Ask a Question
         </Link>
       </div>

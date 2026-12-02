@@ -5,21 +5,24 @@ import { Link } from "@/components/ui/SlashLink";
 const steps = [
   {
     title: "Discover & Structure",
-    description: "I define the goal, audience, and content flow so the project feels clear before design and development begin.",
+    description:
+      "I define the goal, audience, and content flow so the project feels clear before design and development begin.",
     icon: "01",
-    details: ["Project direction", "Page structure", "Scope and priorities"]
+    details: ["Project direction", "Page structure", "Scope and priorities"],
   },
   {
     title: "Design & Build",
-    description: "I create the interface, refine the details, and build the front end with a strong focus on clarity, polish, and responsiveness.",
+    description:
+      "I create the interface, refine the details, and build the front end with a strong focus on clarity, polish, and responsiveness.",
     icon: "02",
-    details: ["Visual design", "Responsive implementation", "QA and refinement"]
+    details: ["Visual design", "Responsive implementation", "QA and refinement"],
   },
   {
     title: "Launch & Improve",
-    description: "The final product is prepared for launch with performance checks, clean handoff, and room for future upgrades.",
+    description:
+      "The final product is prepared for launch with performance checks, clean handoff, and room for future upgrades.",
     icon: "03",
-    details: ["Deployment setup", "Performance pass", "Post-launch support"]
+    details: ["Deployment setup", "Performance pass", "Post-launch support"],
   },
 ];
 
@@ -95,8 +98,17 @@ const ProcessSection = () => {
                   <div className="space-y-2 pt-5 border-t border-gray-100 dark:border-gray-800">
                     {step.details.map((detail, idx) => (
                       <div key={idx} className="flex items-center text-sm">
-                        <svg className="w-4 h-4 text-primary dark:text-primary-light mr-2 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        <svg
+                          className="w-4 h-4 text-primary dark:text-primary-light mr-2 shrink-0"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                          aria-hidden="true"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clipRule="evenodd"
+                          />
                         </svg>
                         <span className="text-text-light/80 dark:text-text-dark/80">{detail}</span>
                       </div>
@@ -139,7 +151,11 @@ const ProcessSection = () => {
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+              />
             </svg>
           </Link>
         </motion.div>

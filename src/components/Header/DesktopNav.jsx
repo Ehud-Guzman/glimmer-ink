@@ -59,7 +59,7 @@ export default function DesktopNav({ toggleTheme }) {
         to="/contact"
         onMouseEnter={loadContact}
         onClick={onQuoteClick}
-        className="relative inline-flex items-center whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
+        className="btn-primary relative whitespace-nowrap rounded-lg px-4 py-2 text-sm shadow-sm"
       >
         Get a Quote
         <OfferBadge />

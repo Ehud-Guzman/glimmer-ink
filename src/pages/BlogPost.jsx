@@ -27,7 +27,10 @@ const ContentBlock = ({ block }) => {
       return (
         <ul className="mb-5 space-y-2 pl-1">
           {block.items.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-base sm:text-lg text-gray-700 dark:text-gray-300">
+            <li
+              key={i}
+              className="flex items-start gap-3 text-base sm:text-lg text-gray-700 dark:text-gray-300"
+            >
               <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
               {item}
             </li>
@@ -106,7 +109,11 @@ const BlogPost = () => {
             </span>
             <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
               <Calendar className="w-3.5 h-3.5" />
-              {new Date(post.date).toLocaleDateString("en-KE", { year: "numeric", month: "long", day: "numeric" })}
+              {new Date(post.date).toLocaleDateString("en-KE", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
               <Clock className="w-3.5 h-3.5" />
@@ -123,7 +130,10 @@ const BlogPost = () => {
           </p>
 
           <div className="mt-6 flex items-center gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
-            <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold" aria-hidden="true">
+            <div
+              className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold"
+              aria-hidden="true"
+            >
               EM
             </div>
             <div>
@@ -149,7 +159,10 @@ const BlogPost = () => {
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span key={tag} className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-600 dark:text-gray-300">
+              <span
+                key={tag}
+                className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-600 dark:text-gray-300"
+              >
                 {tag}
               </span>
             ))}
@@ -171,7 +184,9 @@ const BlogPost = () => {
                   {prev.title}
                 </span>
               </Link>
-            ) : <div />}
+            ) : (
+              <div />
+            )}
 
             {next && (
               <Link
@@ -191,15 +206,15 @@ const BlogPost = () => {
 
         {/* CTA */}
         <div className="mt-16 rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-9 sm:px-10 text-center">
-          <h3 className="font-display text-xl sm:text-2xl font-bold mb-2">Need a website for your business?</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold mb-2">
+            Need a website for your business?
+          </h3>
           <p className="text-gray-300 mb-6 text-sm sm:text-base max-w-md mx-auto">
-            I build fast, mobile-first websites and systems for businesses in Busia and across Kenya. Tell me what you need and get a clear quote in KES.
+            I build fast, mobile-first websites and systems for businesses in Busia and across
+            Kenya. Tell me what you need and get a clear quote in KES.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-colors text-sm"
-            >
+            <Link to="/contact" className="btn-primary text-sm">
               Get a quote <ArrowRight className="w-4 h-4" />
             </Link>
             <a

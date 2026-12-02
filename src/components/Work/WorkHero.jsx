@@ -1,5 +1,5 @@
 import { motion } from "@/utils/motion";
-import { Code2, Cpu, Globe, Database, Smartphone } from 'lucide-react';
+import { Code2, Cpu, Globe, Database, Smartphone } from "lucide-react";
 
 const WorkHero = ({ projects = [] }) => {
   // Everything below is derived from the real project data.
@@ -25,14 +25,17 @@ const WorkHero = ({ projects = [] }) => {
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-secondary/5 dark:bg-secondary/10 blur-3xl" />
-        
+
         {/* Animated grid pattern */}
         <div className="absolute inset-0 opacity-5 dark:opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(to right, #8882 1px, transparent 1px),
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `linear-gradient(to right, #8882 1px, transparent 1px),
                              linear-gradient(to bottom, #8882 1px, transparent 1px)`,
-            backgroundSize: '50px 50px',
-          }} />
+              backgroundSize: "50px 50px",
+            }}
+          />
         </div>
       </div>
 
@@ -46,9 +49,7 @@ const WorkHero = ({ projects = [] }) => {
         >
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-5 font-display leading-tight">
             Selected work across
-            <span className="block text-primary mt-2">
-              websites, systems, and UI builds
-            </span>
+            <span className="block text-primary mt-2">websites, systems, and UI builds</span>
           </h1>
 
           <p className="text-base sm:text-lg text-text-muted dark:text-gray-300 mb-6 leading-relaxed">
@@ -58,7 +59,10 @@ const WorkHero = ({ projects = [] }) => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
             {stats.map((stat) => (
-              <div key={stat.label} className="text-center p-4 bg-white/50 dark:bg-gray-800/50 rounded-xl backdrop-blur-sm border border-gray-200/60 dark:border-gray-700/60">
+              <div
+                key={stat.label}
+                className="text-center p-4 bg-white/50 dark:bg-gray-800/50 rounded-xl backdrop-blur-sm border border-gray-200/60 dark:border-gray-700/60"
+              >
                 <div className="text-2xl font-bold text-primary truncate">{stat.value}</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
               </div>
@@ -91,9 +95,10 @@ const WorkHero = ({ projects = [] }) => {
           className="relative hidden md:block"
         >
           {/* Code Editor Window */}
-          <div className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl 
-                        border border-gray-800 transform hover:scale-[1.02] transition-transform duration-500">
-            
+          <div
+            className="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl 
+                        border border-gray-800 transform hover:scale-[1.02] transition-transform duration-500"
+          >
             {/* Editor Header */}
             <div className="flex items-center justify-between px-6 py-4 bg-gray-950 border-b border-gray-800">
               <div className="flex items-center gap-2">
@@ -113,24 +118,24 @@ const WorkHero = ({ projects = [] }) => {
             {/* Editor Content */}
             <div className="p-4 sm:p-6 font-mono text-[11px] sm:text-sm overflow-x-auto whitespace-nowrap">
               <div className="text-gray-500 mb-4">
-                <span className="text-purple-400">import</span> 
+                <span className="text-purple-400">import</span>
                 <span className="text-gray-300"> {`{ Portfolio, Project, TechStack }`} </span>
-                <span className="text-purple-400">from</span> 
+                <span className="text-purple-400">from</span>
                 <span className="text-yellow-300"> 'glimmerink'</span>
               </div>
-              
+
               <div className="text-gray-500 mb-4">
                 <span className="text-purple-400">export default function</span>
                 <span className="text-blue-400"> OurWork</span>
                 <span className="text-gray-300">() {`{`}</span>
               </div>
-              
+
               <div className="ml-4 space-y-3">
                 <div>
                   <span className="text-blue-400">return</span>
                   <span className="text-gray-300"> (</span>
                 </div>
-                
+
                 <div className="ml-4">
                   <span className="text-gray-300">{`<`}</span>
                   <span className="text-green-400">Portfolio</span>
@@ -138,7 +143,7 @@ const WorkHero = ({ projects = [] }) => {
                   <span className="text-yellow-300">"max-w-7xl"</span>
                   <span className="text-gray-300">{`>`}</span>
                 </div>
-                
+
                 <div className="ml-8 space-y-2">
                   <div>
                     <span className="text-gray-300">{`<`}</span>
@@ -149,7 +154,7 @@ const WorkHero = ({ projects = [] }) => {
                     <span className="text-yellow-300">"[React, Tailwind]"</span>
                     <span className="text-gray-300"> /{`>`}</span>
                   </div>
-                  
+
                   <div>
                     <span className="text-gray-300">{`<`}</span>
                     <span className="text-green-400">Project</span>
@@ -159,7 +164,7 @@ const WorkHero = ({ projects = [] }) => {
                     <span className="text-yellow-300">"[React, Tailwind]"</span>
                     <span className="text-gray-300"> /{`>`}</span>
                   </div>
-                  
+
                   <div>
                     <span className="text-gray-300">{`<`}</span>
                     <span className="text-green-400">TechStack</span>
@@ -168,14 +173,14 @@ const WorkHero = ({ projects = [] }) => {
                     <span className="text-gray-300"> /{`>`}</span>
                   </div>
                 </div>
-                
+
                 <div className="ml-4">
                   <span className="text-gray-300">{`</`}</span>
                   <span className="text-green-400">Portfolio</span>
                   <span className="text-gray-300">{`>`}</span>
                 </div>
               </div>
-              
+
               <div className="text-gray-300">{`}`}</div>
             </div>
 
@@ -205,7 +210,7 @@ const WorkHero = ({ projects = [] }) => {
           >
             <Globe className="w-6 h-6 text-primary" />
           </motion.div>
-          
+
           <motion.div
             animate={{ y: [0, -15, 0] }}
             transition={{ duration: 4, repeat: Infinity, delay: 0.5 }}
@@ -215,8 +220,6 @@ const WorkHero = ({ projects = [] }) => {
           </motion.div>
         </motion.div>
       </div>
-
-  
     </section>
   );
 };

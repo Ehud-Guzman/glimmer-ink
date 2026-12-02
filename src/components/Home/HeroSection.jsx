@@ -33,7 +33,8 @@ const HeroSection = () => {
               "linear-gradient(to right, rgba(100,116,139,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.13) 1px, transparent 1px)",
             backgroundSize: "44px 44px",
             maskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
           }}
         />
         <div className="absolute -top-24 right-[8%] w-96 h-96 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />
@@ -60,8 +61,8 @@ const HeroSection = () => {
           </h1>
 
           <p className="text-base sm:text-lg mb-6 text-text-light/80 dark:text-text-dark/80 leading-relaxed max-w-xl">
-            I design and build fast, mobile-first websites, online shops and management systems
-            for businesses, schools and brands, from first sketch to live launch.
+            I design and build fast, mobile-first websites, online shops and management systems for
+            businesses, schools and brands, from first sketch to live launch.
           </p>
 
           {/* What I offer */}
@@ -94,7 +95,7 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-3 max-w-xl">
             <Link
               to="/work"
-              className="group inline-flex flex-1 sm:flex-none items-center justify-center gap-2 px-7 py-3 bg-primary text-white rounded-xl font-semibold text-base shadow-lg shadow-primary/20 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
+              className="group btn-primary flex-1 px-7 text-base shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/25 sm:flex-none"
             >
               View Selected Work
               <svg
@@ -105,12 +106,16 @@ const HeroSection = () => {
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                />
               </svg>
             </Link>
             <Link
               to="/contact"
-              className="inline-flex flex-1 sm:flex-none items-center justify-center px-7 py-3 rounded-xl font-semibold text-base border border-gray-300 dark:border-gray-700 text-text-light dark:text-text-dark hover:border-primary hover:text-primary dark:hover:text-primary-light hover:bg-primary/5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
+              className="btn-outline flex-1 px-7 text-base transition-all duration-300 sm:flex-none"
             >
               Get a Quote
             </Link>
@@ -135,12 +140,18 @@ const HeroSection = () => {
         {/* Right: Illustration inside a browser window */}
         <div className="w-full md:w-auto flex justify-center md:justify-end animate-fade-left pb-6 md:pb-0">
           <div className="relative w-full md:max-w-md lg:max-w-lg 2xl:max-w-xl">
-            <div className="season-halo-swap absolute -inset-4 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-20" aria-hidden="true" />
+            <div
+              className="season-halo-swap absolute -inset-4 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-20"
+              aria-hidden="true"
+            />
             <div className="season-halo" aria-hidden="true" />
 
             <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-2xl">
               {/* Window chrome */}
-              <div className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5" aria-hidden="true">
+              <div
+                className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5"
+                aria-hidden="true"
+              >
                 <div className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
@@ -170,12 +181,16 @@ const HeroSection = () => {
             <div className="absolute -bottom-6 left-1/2 w-[92%] -translate-x-1/2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur px-4 sm:px-5 py-3.5 shadow-xl">
               <div className="flex items-center justify-between gap-4 text-sm">
                 <div className="min-w-0">
-                  <div className="font-semibold text-text-light dark:text-text-dark truncate">Live client work + concept builds</div>
-                  <div className="text-xs sm:text-sm text-text-light/65 dark:text-text-dark/65 truncate">{liveProjectCount} sites · {liveSystemCount} systems · UI demos</div>
+                  <div className="font-semibold text-text-light dark:text-text-dark truncate">
+                    Live client work + concept builds
+                  </div>
+                  <div className="text-xs sm:text-sm text-text-light/65 dark:text-text-dark/65 truncate">
+                    {liveProjectCount} sites · {liveSystemCount} systems · UI demos
+                  </div>
                 </div>
                 <Link
                   to="/work"
-                  className="shrink-0 rounded-full bg-primary px-4 py-2 text-white font-medium hover:bg-primary-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="btn-primary shrink-0 rounded-full px-4 py-2 font-medium"
                 >
                   Explore
                 </Link>

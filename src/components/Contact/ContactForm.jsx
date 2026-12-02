@@ -287,12 +287,16 @@ const ContactForm = ({ preset = null }) => {
         >
           <Gift
             className={`mt-0.5 h-4 w-4 shrink-0 ${
-              offer.kind === "discount" ? "text-red-600 dark:text-red-300" : "text-blue-600 dark:text-blue-300"
+              offer.kind === "discount"
+                ? "text-red-600 dark:text-red-300"
+                : "text-blue-600 dark:text-blue-300"
             }`}
             aria-hidden="true"
           />
           <p>
-            <strong className="font-semibold">{offer.title}: {offer.label} until {offer.until}.</strong>{" "}
+            <strong className="font-semibold">
+              {offer.title}: {offer.label} until {offer.until}.
+            </strong>{" "}
             {offer.notice}
           </p>
         </div>
@@ -338,7 +342,9 @@ const ContactForm = ({ preset = null }) => {
               />
             </div>
             {errors.from_name && (
-              <p id="from_name-error" className="text-sm text-red-500 mt-1" role="alert">{errors.from_name}</p>
+              <p id="from_name-error" className="text-sm text-red-500 mt-1" role="alert">
+                {errors.from_name}
+              </p>
             )}
           </div>
 
@@ -364,7 +370,9 @@ const ContactForm = ({ preset = null }) => {
               />
             </div>
             {errors.from_email && (
-              <p id="from_email-error" className="text-sm text-red-500 mt-1" role="alert">{errors.from_email}</p>
+              <p id="from_email-error" className="text-sm text-red-500 mt-1" role="alert">
+                {errors.from_email}
+              </p>
             )}
           </div>
         </div>
@@ -453,12 +461,17 @@ const ContactForm = ({ preset = null }) => {
             />
           </div>
           {errors.message && (
-            <p id="message-error" className="text-sm text-red-500 mt-1" role="alert">{errors.message}</p>
+            <p id="message-error" className="text-sm text-red-500 mt-1" role="alert">
+              {errors.message}
+            </p>
           )}
         </div>
 
         {/* Spam honeypot: off-screen, ignored by real visitors and assistive tech */}
-        <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+          aria-hidden="true"
+        >
           <label htmlFor="hp_check">Leave this field empty</label>
           <input
             id="hp_check"
@@ -477,7 +490,7 @@ const ContactForm = ({ preset = null }) => {
           disabled={isSubmitting}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="w-full py-4 bg-primary text-white rounded-lg font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+          className="btn-primary w-full rounded-lg py-4"
         >
           {isSubmitting ? (
             <>

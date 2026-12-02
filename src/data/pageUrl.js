@@ -11,5 +11,7 @@ export const SITE_URL = "https://glimmerink.co.ke";
 
 export const pageUrl = (path = "/") => {
   const clean = String(path).split(/[?#]/)[0].replace(/\/+$/, "");
-  return clean === "" ? `${SITE_URL}/` : `${SITE_URL}${clean.startsWith("/") ? clean : `/${clean}`}/`;
+  return clean === ""
+    ? `${SITE_URL}/`
+    : `${SITE_URL}${clean.startsWith("/") ? clean : `/${clean}`}/`;
 };

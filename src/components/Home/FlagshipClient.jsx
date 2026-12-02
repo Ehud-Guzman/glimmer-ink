@@ -23,9 +23,15 @@ const FlagshipClient = () => {
       <div className="container-page">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
           <div className="min-w-0 relative">
-            <div className="absolute -inset-3 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-15" aria-hidden="true" />
+            <div
+              className="absolute -inset-3 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-15"
+              aria-hidden="true"
+            />
             <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-2xl">
-              <div className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5" aria-hidden="true">
+              <div
+                className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5"
+                aria-hidden="true"
+              >
                 <div className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
@@ -51,24 +57,32 @@ const FlagshipClient = () => {
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-3 text-text-light dark:text-text-dark">
               {flagship.title}
             </h2>
-            <p className="text-text-light/75 dark:text-text-dark/75 leading-relaxed mb-5">{flagship.description}</p>
+            <p className="text-text-light/75 dark:text-text-dark/75 leading-relaxed mb-5">
+              {flagship.description}
+            </p>
 
             <ul className="space-y-2 mb-6">
               {(flagship.features ?? []).slice(0, 4).map((feature) => (
-                <li key={feature} className="flex items-start gap-2.5 text-sm text-text-light/80 dark:text-text-dark/80">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+                <li
+                  key={feature}
+                  className="flex items-start gap-2.5 text-sm text-text-light/80 dark:text-text-dark/80"
+                >
+                  <CheckCircle2
+                    className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light"
+                    aria-hidden="true"
+                  />
                   {feature}
                 </li>
               ))}
             </ul>
 
             <div className="flex flex-wrap gap-3">
-              <Link
-                to={`/work/${flagship.slug}`}
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-              >
+              <Link to={`/work/${flagship.slug}`} className="group btn-primary">
                 Read the case study
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
               {isLive && (
                 <a

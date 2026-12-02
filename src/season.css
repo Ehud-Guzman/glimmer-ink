@@ -7,8 +7,18 @@
   the season-boot plugin in vite.config.js). Outside a season the only effect is
   --season-bar-h resolving to 0px, so the layout is exactly what it always was.
   The announcement bar is shared by every season and coloured by variables; the
-  decoration (lights, hat, baubles, ribbon, glow, snow) is Christmas only.
-  Blue stays the brand colour; red, green and gold are accents only.
+  decoration (lights, baubles, glow, snow) is Christmas only.
+
+  House rules for the Christmas look, so it stays a considered brand moment
+  rather than a novelty overlay:
+    - deep burgundy and champagne gold, never bright pillar-box red or lemon
+      yellow, and blue stays the brand colour underneath;
+    - mono-colour lights (a garland of mixed red/green/blue bulbs reads as a
+      fairground, not a studio);
+    - hairlines instead of stripes, one soft warm glow instead of a tri-colour
+      rainbow, and no props stuck on the logo;
+    - slow, small motion (4-6 s cycles, a few degrees) that never competes with
+      the hero headline.
 */
 
 :root {
@@ -20,11 +30,12 @@ html[data-season] {
 }
 
 html[data-season="christmas"] {
-  --season-red: #c1121f;
-  --season-green: #15803d;
-  --season-gold: #f5c451;
-  --season-bar-bg: linear-gradient(90deg, #8f0f1a 0%, #c1121f 50%, #8f0f1a 100%);
-  --season-bar-line: rgb(245 196 81 / 0.5);
+  --season-red: #8f1d2b;
+  --season-green: #14532d;
+  --season-gold: #e3c27c;
+  --season-gold-deep: #b99248;
+  --season-bar-bg: linear-gradient(90deg, #24080f 0%, #4d1120 50%, #24080f 100%);
+  --season-bar-line: rgb(227 194 124 / 0.45);
 }
 
 html[data-season="january"] {
@@ -38,7 +49,7 @@ html[data-season][data-season-bar="closed"] {
 }
 
 html[data-season="christmas"] ::selection {
-  background: rgb(193 18 31 / 0.22);
+  background: rgb(143 29 43 / 0.16);
 }
 
 /* ---- Announcement strip (top of the fixed header) ---- */
@@ -58,14 +69,20 @@ html:not([data-season]) .season-bar {
   display: none;
 }
 
+/* A slow, faint sheen: lit from within, not a loading shimmer. */
 .season-bar::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.16) 50%, transparent 65%);
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.055) 50%,
+    transparent 60%
+  );
   transform: translateX(-100%);
-  animation: season-shimmer 9s ease-in-out 2s infinite;
+  animation: season-shimmer 16s ease-in-out 4s infinite;
 }
 
 .season-bar__inner {
@@ -85,33 +102,30 @@ html:not([data-season]) .season-bar {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 0.5rem;
-  color: rgb(255 255 255 / 0.85);
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  color: rgb(255 255 255 / 0.8);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .season-bar__btn:hover {
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.12);
   color: #fff;
 }
 
 .season-bar__snow[data-on="false"] {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/* The global focus ring is blue, which disappears on red. */
+/* The global focus ring is blue, which disappears on burgundy. */
 .season-bar *:focus-visible {
   outline-color: #fff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .season-bar__snow {
-    display: none;
-  }
-}
-
 @keyframes season-shimmer {
   0%,
-  65% {
+  70% {
     transform: translateX(-100%);
   }
   100% {
@@ -123,24 +137,26 @@ html:not([data-season]) .season-bar {
   align-items: center;
   flex-shrink: 0;
   padding: 0.125rem 0.5rem;
+  border: 1px solid rgb(227 194 124 / 0.32);
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(227 194 124 / 0.12);
+  color: #f2e3bf;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-/* ---- Home hero: warm halo and swinging baubles (decoration only) ---- */
+/* ---- Home hero: warm halo and two quiet baubles (decoration only) ---- */
 
 .season-halo,
 .season-baubles {
   display: none;
 }
 
-/* In season the blue glow behind the browser window gives way to a warm one. */
+/* In season the blue glow behind the browser window gives way to a warmer one. */
 html[data-season="christmas"] .season-halo-swap {
   display: none;
 }
@@ -148,15 +164,17 @@ html[data-season="christmas"] .season-halo-swap {
 html[data-season="christmas"] .season-halo {
   display: block;
   position: absolute;
-  inset: -1rem;
-  border-radius: 1rem;
-  background: linear-gradient(120deg, #c1121f 0%, #f5c451 55%, #15803d 100%);
-  filter: blur(28px);
-  opacity: 0.26;
+  inset: -1.25rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(65% 65% at 22% 18%, rgb(227 194 124 / 0.85), transparent 70%),
+    radial-gradient(70% 70% at 82% 88%, rgb(143 29 43 / 0.85), transparent 72%);
+  filter: blur(34px);
+  opacity: 0.2;
 }
 
 html.dark[data-season="christmas"] .season-halo {
-  opacity: 0.32;
+  opacity: 0.26;
 }
 
 html[data-season="christmas"] .season-baubles {
@@ -179,28 +197,29 @@ html[data-season="christmas"] .season-baubles {
   transform-origin: 50% 0;
 }
 
+/* Matt glass rather than a glossy sticker: one soft highlight, no printed band. */
 .season-baubles::before {
   left: 0;
   width: 28px;
   height: 62px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='62' viewBox='0 0 28 62'%3E %3Cpath d='M14 0V35' stroke='%2394a3b8' stroke-width='1'/%3E %3Crect x='11' y='34' width='6' height='4' rx='1' fill='%23f5c451' stroke='%23c9962a' stroke-width='.5'/%3E %3Ccircle cx='14' cy='48' r='11' fill='%23d62828'/%3E %3Ccircle cx='14' cy='48' r='11' fill='none' stroke='%239d0f1c' stroke-width='1'/%3E %3Cpath d='M7.949999999999999 46.35A6.82 6.82 0 0 1 12.9 41.18' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.65'/%3E %3Cpath d='M3 45.8Q14 50.75 25 45.8' fill='none' stroke='%23f5c451' stroke-width='1.2' opacity='.8'/%3E%3C/svg%3E");
-  animation: season-swing 3.8s ease-in-out infinite alternate;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='62' viewBox='0 0 28 62'%3E%3Cpath d='M14 0V34' stroke='%2394a3b8' stroke-width='.9'/%3E%3Crect x='11.2' y='33' width='5.6' height='4' rx='1' fill='%23b99248'/%3E%3Ccircle cx='14' cy='48' r='10.5' fill='%238f1d2b'/%3E%3Ccircle cx='14' cy='48' r='10.5' fill='none' stroke='%235c0f1c' stroke-width='.9'/%3E%3Cellipse cx='10.4' cy='44.2' rx='2.5' ry='3.3' fill='%23fff' opacity='.22' transform='rotate(-20 10.4 44.2)'/%3E%3C/svg%3E");
+  animation: season-swing 5.2s ease-in-out infinite alternate;
 }
 
 .season-baubles::after {
   left: 38px;
   width: 24px;
   height: 46px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='46' viewBox='0 0 24 46'%3E %3Cpath d='M12 0V19' stroke='%2394a3b8' stroke-width='1'/%3E %3Crect x='9' y='18' width='6' height='4' rx='1' fill='%23f5c451' stroke='%23c9962a' stroke-width='.5'/%3E %3Ccircle cx='12' cy='32' r='9' fill='%23f5c451'/%3E %3Ccircle cx='12' cy='32' r='9' fill='none' stroke='%23c9962a' stroke-width='1'/%3E %3Cpath d='M7.05 30.65A5.58 5.58 0 0 1 11.1 26.42' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.65'/%3E %3Cpath d='M3 30.2Q12 34.25 21 30.2' fill='none' stroke='%23f5c451' stroke-width='1.2' opacity='.8'/%3E%3C/svg%3E");
-  animation: season-swing 3.2s ease-in-out -1.6s infinite alternate;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='46' viewBox='0 0 24 46'%3E%3Cpath d='M12 0V19' stroke='%2394a3b8' stroke-width='.9'/%3E%3Crect x='9.2' y='18' width='5.6' height='4' rx='1' fill='%23b99248'/%3E%3Ccircle cx='12' cy='32' r='9' fill='%23d9b877'/%3E%3Ccircle cx='12' cy='32' r='9' fill='none' stroke='%23a9853f' stroke-width='.9'/%3E%3Cellipse cx='8.8' cy='28.6' rx='2.1' ry='2.8' fill='%23fff' opacity='.28' transform='rotate(-20 8.8 28.6)'/%3E%3C/svg%3E");
+  animation: season-swing 4.4s ease-in-out -1.8s infinite alternate;
 }
 
 @keyframes season-swing {
   from {
-    transform: rotate(-5deg);
+    transform: rotate(-3.4deg);
   }
   to {
-    transform: rotate(5deg);
+    transform: rotate(3.4deg);
   }
 }
 
@@ -211,13 +230,15 @@ html[data-season="christmas"] .season-baubles {
   top: -0.5rem;
   right: -0.5rem;
   padding: 0.0625rem 0.375rem;
+  border: 1px solid rgb(185 146 72 / 0.55);
   border-radius: 9999px;
-  background: var(--season-gold);
-  color: #5b0a12;
+  background: linear-gradient(180deg, #f2e3bf 0%, #d9b877 100%);
+  color: #4d1120;
   font-size: 0.625rem;
   font-weight: 700;
   line-height: 1.25;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.28);
   pointer-events: none;
 }
 
@@ -228,7 +249,7 @@ html[data-season="christmas"] .season-baubles {
   font-size: 0.75rem;
 }
 
-/* ---- String lights hanging under the header ---- */
+/* ---- Garland under the header (champagne bulbs only) ---- */
 
 .season-lights {
   display: none;
@@ -252,60 +273,48 @@ html[data-season="christmas"] .season-lights {
   inset: 0;
   background-repeat: repeat-x;
   background-position: 50% 0;
-  background-size: 96px 20px;
+  background-size: 120px 20px;
 }
 
-/* Two layers with opposite bulbs lit, crossfading, so the lights twinkle. */
+/* Two layers with different bulbs lit, crossfading: a soft glow, not a flash. */
 .season-lights::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 12 48 2Q72 12 96 2' fill='none' stroke='%2364748b' stroke-width='1'/%3E%3Crect x='11' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='12' cy='10.75' r='5' fill='%23ef4444' opacity='.28'/%3E%3Cellipse cx='12' cy='10.75' rx='2.3' ry='2.8' fill='%23ef4444' opacity='1'/%3E%3Crect x='23' y='6.5' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='24' cy='12' rx='2.3' ry='2.8' fill='%23fbbf24' opacity='0.32'/%3E%3Crect x='35' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='36' cy='10.75' r='5' fill='%2322c55e' opacity='.28'/%3E%3Cellipse cx='36' cy='10.75' rx='2.3' ry='2.8' fill='%2322c55e' opacity='1'/%3E%3Crect x='59' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='60' cy='10.75' rx='2.3' ry='2.8' fill='%2360a5fa' opacity='0.32'/%3E%3Crect x='71' y='6.5' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='72' cy='12' r='5' fill='%23ef4444' opacity='.28'/%3E%3Cellipse cx='72' cy='12' rx='2.3' ry='2.8' fill='%23ef4444' opacity='1'/%3E%3Crect x='83' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='84' cy='10.75' rx='2.3' ry='2.8' fill='%23fbbf24' opacity='0.32'/%3E%3C/svg%3E");
-  animation: season-twinkle 2.6s ease-in-out infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 5Q30 11 60 5Q90 11 120 5' fill='none' stroke='%2364748b' stroke-width='.9' stroke-linecap='round'/%3E%3Crect x='29' y='7.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Ccircle cx='30' cy='13.6' r='5.4' fill='%23e3c27c' opacity='.16'/%3E%3Cellipse cx='30' cy='13.6' rx='2.1' ry='2.6' fill='%23f3e4bf'/%3E%3Crect x='59' y='4.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Cellipse cx='60' cy='10.6' rx='1.9' ry='2.3' fill='%23e3c27c' opacity='.4'/%3E%3Crect x='89' y='7.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Ccircle cx='90' cy='13.6' r='5.4' fill='%23e3c27c' opacity='.16'/%3E%3Cellipse cx='90' cy='13.6' rx='2.1' ry='2.6' fill='%23f3e4bf'/%3E%3C/svg%3E");
+  animation: season-glow 5.6s ease-in-out infinite;
 }
 
 .season-lights::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20' viewBox='0 0 96 20'%3E%3Cpath d='M0 2Q24 12 48 2Q72 12 96 2' fill='none' stroke='%2364748b' stroke-width='1'/%3E%3Crect x='11' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='12' cy='10.75' rx='2.3' ry='2.8' fill='%23ef4444' opacity='0.32'/%3E%3Crect x='23' y='6.5' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='24' cy='12' r='5' fill='%23fbbf24' opacity='.28'/%3E%3Cellipse cx='24' cy='12' rx='2.3' ry='2.8' fill='%23fbbf24' opacity='1'/%3E%3Crect x='35' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='36' cy='10.75' rx='2.3' ry='2.8' fill='%2322c55e' opacity='0.32'/%3E%3Crect x='59' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='60' cy='10.75' r='5' fill='%2360a5fa' opacity='.28'/%3E%3Cellipse cx='60' cy='10.75' rx='2.3' ry='2.8' fill='%2360a5fa' opacity='1'/%3E%3Crect x='71' y='6.5' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Cellipse cx='72' cy='12' rx='2.3' ry='2.8' fill='%23ef4444' opacity='0.32'/%3E%3Crect x='83' y='5.25' width='2' height='3' rx='.5' fill='%23475569'/%3E%3Ccircle cx='84' cy='10.75' r='5' fill='%23fbbf24' opacity='.28'/%3E%3Cellipse cx='84' cy='10.75' rx='2.3' ry='2.8' fill='%23fbbf24' opacity='1'/%3E%3C/svg%3E");
-  animation: season-twinkle 2.6s ease-in-out infinite reverse;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 5Q30 11 60 5Q90 11 120 5' fill='none' stroke='%2364748b' stroke-width='.9' stroke-linecap='round'/%3E%3Crect x='29' y='7.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Cellipse cx='30' cy='13.6' rx='1.9' ry='2.3' fill='%23e3c27c' opacity='.4'/%3E%3Crect x='59' y='4.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Ccircle cx='60' cy='10.6' r='5.4' fill='%23e3c27c' opacity='.16'/%3E%3Cellipse cx='60' cy='10.6' rx='2.1' ry='2.6' fill='%23f3e4bf'/%3E%3Crect x='89' y='7.4' width='2' height='3.4' rx='.6' fill='%23475569'/%3E%3Cellipse cx='90' cy='13.6' rx='1.9' ry='2.3' fill='%23e3c27c' opacity='.4'/%3E%3C/svg%3E");
+  animation: season-glow 5.6s ease-in-out infinite reverse;
 }
 
-@keyframes season-twinkle {
+/* Never fully off: a garland that blinks out looks broken. */
+@keyframes season-glow {
   0%,
   100% {
     opacity: 1;
   }
   50% {
-    opacity: 0;
+    opacity: 0.42;
   }
 }
 
-/* ---- Santa hat on the logo ---- */
-
-.season-hat {
-  display: none;
-  position: absolute;
-  left: 5%;
-  top: -5%;
-  width: 17%;
-  aspect-ratio: 48 / 42;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 42'%3E %3Cpath d='M5 31C7 14 21 3 37 6C36 15 38 23 43 31Z' fill='%23d62828'/%3E %3Cpath d='M25 9C30 8 34 8 37 6C36 15 38 23 43 31L33 31C34 22 31 14 25 9Z' fill='%239d0f1c' opacity='.55'/%3E %3Crect x='2' y='28' width='44' height='10' rx='5' fill='%23fff' stroke='%23cbd5e1' stroke-width='.8'/%3E %3Ccircle cx='39' cy='7' r='5.2' fill='%23fff' stroke='%23cbd5e1' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(-16deg);
-  transform-origin: 50% 100%;
-  pointer-events: none;
-}
-
-html[data-season="christmas"] .season-hat {
-  display: block;
-}
-
-/* ---- Footer candy-cane ribbon ---- */
+/* ---- Footer hairline (a gold rule, not a candy stripe) ---- */
 
 .season-ribbon {
   display: none;
   position: absolute;
-  top: -1px;
+  top: 0;
   left: 0;
   right: 0;
-  height: 5px;
-  background: repeating-linear-gradient(135deg, #c1121f 0 10px, #fff 10px 20px);
-  opacity: 0.88;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(185 146 72 / 0.6) 12%,
+    rgb(227 194 124 / 0.9) 50%,
+    rgb(185 146 72 / 0.6) 88%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -313,7 +322,7 @@ html[data-season="christmas"] .season-ribbon {
   display: block;
 }
 
-/* ---- Soft red / green glow along the top of the viewport ---- */
+/* ---- One soft warm wash along the top of the viewport ---- */
 
 html[data-season="christmas"] body::before {
   content: "";
@@ -321,18 +330,18 @@ html[data-season="christmas"] body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 280px;
+  height: 260px;
   z-index: 30;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 100% at 12% 0%, rgb(193 18 31 / 0.07), transparent 70%),
-    radial-gradient(ellipse 55% 100% at 88% 0%, rgb(21 128 61 / 0.07), transparent 70%);
+    radial-gradient(ellipse 50% 100% at 15% 0%, rgb(143 29 43 / 0.045), transparent 72%),
+    radial-gradient(ellipse 50% 100% at 85% 0%, rgb(227 194 124 / 0.055), transparent 72%);
 }
 
 html.dark[data-season="christmas"] body::before {
   background:
-    radial-gradient(ellipse 55% 100% at 12% 0%, rgb(220 38 38 / 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 100% at 88% 0%, rgb(34 197 94 / 0.1), transparent 70%);
+    radial-gradient(ellipse 50% 100% at 15% 0%, rgb(143 29 43 / 0.16), transparent 72%),
+    radial-gradient(ellipse 50% 100% at 85% 0%, rgb(227 194 124 / 0.1), transparent 72%);
 }
 
 /* ---- Snowfall (flakes are rendered by components/Season/Snowfall.jsx) ---- */
@@ -344,7 +353,7 @@ html.dark[data-season="christmas"] body::before {
   overflow: hidden;
   contain: strict;
   pointer-events: none;
-  animation: season-fade-in 1.6s ease both;
+  animation: season-fade-in 2.4s ease both;
 }
 
 /* Each flake is two moving parts so the motion feels natural: the <i> falls in a
@@ -366,18 +375,21 @@ html.dark[data-season="christmas"] body::before {
   inset: 0;
   border-radius: 50%;
   background: #fff;
-  /* A pale blue ring keeps white flakes visible on the light background. */
-  box-shadow: 0 0 0 1px rgb(96 165 250 / 0.45), 0 0 5px rgb(147 197 253 / 0.7);
+  /* A faint slate edge keeps white flakes legible on the light background
+     without turning them into glitter. */
+  box-shadow:
+    0 0 0 0.5px rgb(100 116 139 / 0.28),
+    0 0 4px rgb(255 255 255 / 0.55);
   animation: season-sway var(--sway) ease-in-out var(--delay) infinite alternate;
 }
 
 /* The biggest flakes are "close to the camera", so they are slightly out of focus. */
 .snowfall i.near::before {
-  filter: blur(0.7px);
+  filter: blur(0.8px);
 }
 
 html.dark .snowfall i::before {
-  box-shadow: 0 0 5px rgb(255 255 255 / 0.65);
+  box-shadow: 0 0 4px rgb(255 255 255 / 0.5);
 }
 
 @keyframes season-fall {
@@ -407,11 +419,27 @@ html.dark .snowfall i::before {
   }
 }
 
+/* ---- Calm mode: the theme stays, the movement goes ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .season-bar::after,
+  .season-lights::before,
+  .season-lights::after,
+  .season-baubles::before,
+  .season-baubles::after {
+    animation: none;
+  }
+
+  /* Keep the "lit" layer and drop the crossfade's second bulb set. */
+  .season-lights::after {
+    display: none;
+  }
+}
+
 @media print {
   .snowfall,
   .season-bar,
   .season-lights,
-  .season-hat,
   .season-ribbon {
     display: none !important;
   }

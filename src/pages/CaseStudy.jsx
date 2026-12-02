@@ -2,14 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link } from "@/components/ui/SlashLink";
 import { motion, AnimatePresence } from "@/utils/motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ExternalLink,
-  CheckCircle2,
-  Quote,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, Quote, X } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import SEOHead from "@/components/SEO/SEOHead";
 import { developmentProjects, getProjectBySlug } from "@/data/developmentProjects";
@@ -82,10 +75,7 @@ const CaseStudy = () => {
         <p className="text-text-muted dark:text-gray-400 mb-8">
           This project doesn&apos;t exist — it may have been renamed or removed.
         </p>
-        <Link
-          to="/work"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium"
-        >
+        <Link to="/work" className="btn-primary rounded-lg font-medium">
           <ArrowLeft className="w-4 h-4" /> Back to Portfolio
         </Link>
       </div>
@@ -102,8 +92,7 @@ const CaseStudy = () => {
   const gallery = images.slice(1);
 
   const currentIndex = developmentProjects.findIndex((p) => p.slug === project.slug);
-  const nextProject =
-    developmentProjects[(currentIndex + 1) % developmentProjects.length];
+  const nextProject = developmentProjects[(currentIndex + 1) % developmentProjects.length];
 
   return (
     <div className="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
@@ -111,9 +100,7 @@ const CaseStudy = () => {
         title={`${project.title} — Case Study`}
         description={project.description}
         path={`/work/${project.slug}`}
-        image={
-          cover ? new URL(cover, "https://glimmerink.co.ke/").toString() : undefined
-        }
+        image={cover ? new URL(cover, "https://glimmerink.co.ke/").toString() : undefined}
         jsonLd={pageSchema}
       />
 
@@ -127,7 +114,8 @@ const CaseStudy = () => {
                 "linear-gradient(to right, rgba(100,116,139,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(100,116,139,0.13) 1px, transparent 1px)",
               backgroundSize: "44px 44px",
               maskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
-              WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 70% at 50% 0%, #000 25%, transparent 75%)",
             }}
           />
         </div>
@@ -186,7 +174,7 @@ const CaseStudy = () => {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors font-semibold shadow-lg shadow-primary/20 sm:ml-auto"
+                className="btn-primary shadow-lg shadow-primary/20 sm:ml-auto"
               >
                 {project.status === "live"
                   ? "Visit live site"
@@ -211,7 +199,10 @@ const CaseStudy = () => {
             className="block w-full text-left rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-2xl cursor-zoom-in bg-white dark:bg-gray-900"
             aria-label={`Enlarge ${project.title} cover image`}
           >
-            <span className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5" aria-hidden="true">
+            <span
+              className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 px-4 py-2.5"
+              aria-hidden="true"
+            >
               <span className="flex gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
@@ -356,15 +347,14 @@ const CaseStudy = () => {
       <div className="pb-12 md:pb-16">
         <div className="container-page max-w-6xl space-y-10">
           <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Have a similar project in mind?</h2>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
+              Have a similar project in mind?
+            </h2>
             <p className="text-gray-300 max-w-xl mx-auto mb-7">
               Tell me what you need and I&apos;ll reply with honest advice and a clear quote in KES.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-              >
+              <Link to="/contact" className="btn-primary px-7">
                 Start a project <ArrowRight className="w-4 h-4" />
               </Link>
               <a

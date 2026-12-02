@@ -17,18 +17,16 @@ const About = () => {
 
       {/* Hero Section */}
       <AboutHero />
-      
+
       {/* Founder Section */}
       <FounderSection />
-      
+
       {/* Mission & Values */}
       <MissionValues />
-      
+
       {/* History Timeline */}
       <HistoryTimeline />
-      
-     
-      
+
       {/* CTA Section */}
       <AboutCTASection />
     </div>

@@ -91,7 +91,12 @@ export const professionalService = () => ({
   telephone: SITE_PHONE,
   priceRange: priceRangeLabel,
   foundingDate: "2025",
-  founder: { "@type": "Person", name: "Ehud Mwai", jobTitle: "Creative Director & Lead Developer", url: pageUrl("/about") },
+  founder: {
+    "@type": "Person",
+    name: "Ehud Mwai",
+    jobTitle: "Creative Director & Lead Developer",
+    url: pageUrl("/about"),
+  },
   address: postalAddress(),
   geo: {
     "@type": "GeoCoordinates",
@@ -124,7 +129,16 @@ export const person = () => ({
   address: postalAddress(),
   sameAs: SOCIAL_PROFILES,
   worksFor: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
-  knowsAbout: ["Web Design", "Web Development", "React", "UI/UX Design", "Business Systems", "E-Commerce", "Tailwind CSS", "M-Pesa integration"],
+  knowsAbout: [
+    "Web Design",
+    "Web Development",
+    "React",
+    "UI/UX Design",
+    "Business Systems",
+    "E-Commerce",
+    "Tailwind CSS",
+    "M-Pesa integration",
+  ],
   hasOccupation: {
     "@type": "Occupation",
     name: "Web Developer",
@@ -150,7 +164,11 @@ export const serviceList = () => ({
         "@type": "Offer",
         priceCurrency: "KES",
         price: service.basePrice,
-        priceSpecification: { "@type": "PriceSpecification", price: service.basePrice, priceCurrency: "KES" },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: service.basePrice,
+          priceCurrency: "KES",
+        },
       },
     },
   })),
@@ -207,7 +225,9 @@ export const article = (post) => ({
 });
 
 export const caseStudy = (project) => {
-  const images = project.images?.length ? project.images : [project.fullImage ?? project.thumbnail].filter(Boolean);
+  const images = project.images?.length
+    ? project.images
+    : [project.fullImage ?? project.thumbnail].filter(Boolean);
 
   return {
     "@context": "https://schema.org",

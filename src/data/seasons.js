@@ -50,7 +50,8 @@ export const SEASON_OFFERS = {
     label: "10% off all new projects",
     notice: "Send your request and I'll take it off your quote.",
     subject: "Quote request: festive offer",
-    message: "Hi Ehud, I'd like a quote and to claim the festive offer ({label}).\n\nWhat I need:\n",
+    message:
+      "Hi Ehud, I'd like a quote and to claim the festive offer ({label}).\n\nWhat I need:\n",
     thanks: "I'll apply your 10% festive offer to your quote.",
   },
   january: {
@@ -58,9 +59,11 @@ export const SEASON_OFFERS = {
     title: "January offer",
     claim: "review",
     label: "a free website review",
-    notice: "Send your website address, or tell me you don't have one yet, and I'll reply with honest suggestions.",
+    notice:
+      "Send your website address, or tell me you don't have one yet, and I'll reply with honest suggestions.",
     subject: "Free website review request",
-    message: "Hi Ehud, I'd like to claim the free website review.\n\nMy website address:\n\nWhat I'd like improved:\n",
+    message:
+      "Hi Ehud, I'd like to claim the free website review.\n\nMy website address:\n\nWhat I'd like improved:\n",
     thanks: "I'll include your free website review in my reply.",
   },
 };

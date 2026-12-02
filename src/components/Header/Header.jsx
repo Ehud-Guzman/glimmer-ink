@@ -11,10 +11,13 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
   // Read the saved preference once, SSR-safely. The rendered markup does not
   // depend on it (ThemeToggle swaps icons with CSS dark: variants), so this can
   // never cause a hydration mismatch, and the inline script in index.html has
-  // already applied the class before first paint.
+  // already applied the class before first paint. With no saved choice we follow
+  // the operating system, matching that script.
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "light";
-    return localStorage.getItem("theme") || "light";
+    const stored = localStorage.getItem("theme");
+    if (stored === "dark" || stored === "light") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
 
   const location = useLocation();
@@ -26,7 +29,6 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
-    localStorage.setItem("theme", theme);
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
@@ -34,8 +36,17 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
     }
   }, [theme]);
 
+  // Only an explicit toggle is remembered. Writing the resolved value on mount
+  // would freeze whatever the operating system said today into localStorage, and
+  // the visitor would stop following their OS setting afterwards.
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    const next = theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Private mode or blocked storage: the choice lasts for this page view.
+    }
+    setTheme(next);
   };
 
   /* ------------------------------
@@ -85,8 +96,19 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
                      text-gray-700 hover:text-gray-900 hover:bg-gray-100
                      dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 6h16M4 12h16M4 18h16"
+            />
           </svg>
         </button>
       </div>
