@@ -25,7 +25,7 @@ const steps = [
 
 const ProcessSection = () => {
   return (
-    <section className="py-12 md:py-16 relative overflow-hidden">
+    <section className="py-12 md:py-16 2xl:py-24 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-background-dark" />
 

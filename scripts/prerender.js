@@ -150,6 +150,15 @@ const escapeAttr = (str) => String(str).replace(/&/g, "&amp;").replace(/"/g, "&q
 
 const escapeXml = (str) => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// index.html preloads the home hero illustration so the browser starts fetching
+// it before the CSS arrives. No other page renders that file, and a
+// fetchpriority="high" preload of an image the page never shows competes with the
+// page's own LCP image, so it is removed from every route except the home page.
+const HOME_HERO_PRELOAD =
+  /\s*<link rel="preload" as="image" type="image\/webp"[^>]*illustration-400\.webp[^>]*\/>/;
+
+const dropHomeHeroPreload = (html) => html.replace(HOME_HERO_PRELOAD, "");
+
 const stripContext = (block) => {
   const copy = { ...block };
   delete copy["@context"];
@@ -190,6 +199,7 @@ const withHead = (html, { path, image, schema }, title, description) => {
 for (const route of routes) {
   const pageTitle = route.title ? `${route.title} | ${SITE_NAME}` : SITE_NAME;
   let html = withHead(template, route, pageTitle, route.description || "");
+  if (route.path !== "/") html = dropHomeHeroPreload(html);
 
   if (render) {
     // Netlify serves every page at its trailing-slash URL (/work/), and the app's
@@ -213,6 +223,7 @@ let notFoundHtml = withHead(
   "This page does not exist. Explore the GlimmerInk Creations portfolio, services and case studies instead."
 );
 notFoundHtml = replaceTag(notFoundHtml, /(<meta name="robots" content=")([^"]*)(")/, "noindex, follow");
+notFoundHtml = dropHomeHeroPreload(notFoundHtml);
 
 if (render) {
   const notFoundApp = await render("/404");

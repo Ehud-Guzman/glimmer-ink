@@ -129,7 +129,7 @@ const WebDeveloperBusia = () => {
       </section>
 
       {/* ── WHAT I BUILD ─────────────────────── */}
-      <section className="py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
+      <section className="py-12 md:py-16 2xl:py-24 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
         <div className="container-page">
           <div className="max-w-2xl mb-8">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">What I build</p>
@@ -170,7 +170,7 @@ const WebDeveloperBusia = () => {
 
       {/* ── LOCAL PROOF ──────────────────────── */}
       {itoya && (
-        <section className="py-12 md:py-16">
+        <section className="py-12 md:py-16 2xl:py-24">
           <div className="container-page grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl bg-white dark:bg-gray-900">
               <SafeImage
@@ -216,7 +216,7 @@ const WebDeveloperBusia = () => {
       )}
 
       {/* ── WHO + WHERE ──────────────────────── */}
-      <section className="py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
+      <section className="py-12 md:py-16 2xl:py-24 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
         <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">Who it&apos;s for</p>
@@ -260,7 +260,7 @@ const WebDeveloperBusia = () => {
       </section>
 
       {/* ── PROCESS ──────────────────────────── */}
-      <section className="py-12 md:py-16">
+      <section className="py-12 md:py-16 2xl:py-24">
         <div className="container-page">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">How it works</p>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-8">From first chat to live website</h2>

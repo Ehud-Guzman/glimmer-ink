@@ -26,7 +26,7 @@ const expectations = [
 ];
 
 const FounderSection = () => (
-  <section className="py-10 md:py-14 container-page">
+  <section className="py-12 md:py-16 2xl:py-24 container-page">
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
       <div className="min-w-0">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">

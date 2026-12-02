@@ -50,7 +50,7 @@ const AboutHero = () => (
           About · {LOCATION_LABEL}
         </p>
 
-        <h1 className="font-display text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-balance mb-4">
+        <h1 className="font-display text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] 2xl:text-[3.75rem] font-bold tracking-tight text-balance mb-4">
           <span className="block text-text-light dark:text-text-dark">Web developer in {LOCATION.town},</span>
           <span className="block bg-gradient-to-r from-primary via-primary-light to-primary-dark dark:from-primary-light dark:via-primary dark:to-primary-dark bg-clip-text text-transparent">
             building for businesses across Kenya.

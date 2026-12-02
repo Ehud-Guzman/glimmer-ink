@@ -1,0 +1,11 @@
+# Normalise line endings inside the repository; the working tree keeps CRLF on
+# Windows (core.autocrlf=true) and LF everywhere else.
+* text=auto
+
+# Never touch these as text — a line-ending rewrite would corrupt them.
+*.jpg    binary
+*.jpeg   binary
+*.png    binary
+*.webp   binary
+*.ico    binary
+*.woff2  binary

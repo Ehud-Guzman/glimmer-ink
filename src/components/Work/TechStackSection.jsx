@@ -25,7 +25,7 @@ const categories = [
 
 const TechStackSection = () => {
   return (
-    <section className="py-12 md:py-16 bg-white dark:bg-gray-800">
+    <section className="py-12 md:py-16 2xl:py-24 bg-white dark:bg-gray-800">
       <div className="container-page">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-display">

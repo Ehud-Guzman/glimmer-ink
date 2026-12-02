@@ -38,7 +38,7 @@ const HistoryTimeline = () => {
   ];
 
   return (
-    <section className="py-10 md:py-14 container-page">
+    <section className="py-12 md:py-16 2xl:py-24 container-page">
       <div className="text-center mb-10">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
           Timeline

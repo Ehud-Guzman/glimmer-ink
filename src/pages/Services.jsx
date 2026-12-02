@@ -91,7 +91,7 @@ const Services = () => {
       <ServicesHero />
 
       {/* What I Build */}
-      <section className="py-12 md:py-16 container-page">
+      <section className="py-12 md:py-16 2xl:py-24 container-page">
         <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 font-display">
             What I Build

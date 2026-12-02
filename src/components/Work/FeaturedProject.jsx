@@ -15,7 +15,7 @@ const FeaturedProject = ({ project }) => {
   const images = project.images?.length ? project.images : [project.fullImage || project.thumbnail].filter(Boolean);
 
   return (
-    <section className="py-10 md:py-14 bg-background-light dark:bg-background-dark">
+    <section className="py-12 md:py-16 2xl:py-24 bg-background-light dark:bg-background-dark">
       <div className="container-page">
 
         {/* Section label */}

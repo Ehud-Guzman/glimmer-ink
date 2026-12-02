@@ -56,7 +56,7 @@ const WorkPage = ({ projects = [] }) => {
       {featured && <FeaturedProject project={featured} />}
 
       {/* Full Project Grid */}
-      <section id="projects" className="scroll-mt-28 py-10 md:py-14 container-page">
+      <section id="projects" className="scroll-mt-28 py-12 md:py-16 2xl:py-24 container-page">
         <div className="text-center mb-8 md:mb-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-display">
             Explore the Portfolio

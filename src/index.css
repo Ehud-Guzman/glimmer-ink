@@ -16,6 +16,7 @@
 /* ----------------------------------- */
 
 :root {
+  color-scheme: light;            /* native controls, scrollbars, form UI */
   --color-bg: #FAFAFA;           /* Clean light background */
   --color-text: #1A1A1A;         /* Deep gray text */
   --color-nav: #FFFFFF;          /* White navigation */
@@ -26,6 +27,7 @@
 }
 
 .dark {
+  color-scheme: dark;            /* dark scrollbars, inputs and autofill */
   --color-bg: #0F172A;           /* Dark navy blue background */
   --color-text: #F8FAFC;         /* Light text */
   --color-nav: #1E293B;          /* Dark navigation */
@@ -33,6 +35,20 @@
   --color-accent: #3B82F6;       /* Accent blue */
   --color-border: #334155;       /* Dark borders */
   --color-muted: #CBD5E1;        /* Muted light text */
+}
+
+/* ----------------------------------- */
+/*  Type setting                       */
+/* ----------------------------------- */
+/*
+  Headings are short, so a single word can easily be stranded on its own line
+  ("Web developer in Busia," / "building…"). Balancing the lines keeps them
+  visually even. Browsers without text-wrap simply ignore the rule.
+*/
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* ----------------------------------- */

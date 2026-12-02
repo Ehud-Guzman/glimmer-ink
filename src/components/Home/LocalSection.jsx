@@ -4,7 +4,7 @@ import { LOCATION } from "@/data/location";
 
 // Homepage hook into the local landing page. Plain, crawlable copy and links.
 const LocalSection = () => (
-  <section className="container-page py-12 md:py-14 bg-background-light dark:bg-background-dark">
+  <section className="container-page py-12 md:py-16 2xl:py-24 bg-background-light dark:bg-background-dark">
     <div className="rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-8 items-center">
       <div>
         <p className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light">
