@@ -126,11 +126,19 @@ before first paint. `src/season.css` and `src/components/Season/` do the rest.
 
 Christmas keeps blue as the brand colour and treats red, green and gold as accents only:
 
-- a crimson announcement bar (`#c1121f`) with a gold CTA and a thin gold underline;
-- a garland of warm bulbs under the header, swinging baubles beside the hero, a Santa hat on the
-  logo, a candy-cane rule on the footer and a soft red/green glow along the top of the viewport;
+- a crimson announcement bar (`#c1121f`) with a gold CTA, a gold underline and a slow gold sheen
+  travelling along it;
+- a garland of warm bulbs under the header — each one a metallic socket, a glass body drawn with a
+  gradient and a specular highlight, and a soft bloom behind it — in two layers that twinkle at
+  different speeds, plus a static pool of colour under the glass at night;
+- swinging baubles beside the hero (gradient, rim light and a gold band), a Santa hat on the logo, a
+  candy-cane rule on the footer and a soft red/green/gold glow along the top of the viewport;
 - snowfall that stays out of the way: 30 flakes on desktop, 16 on phones, each one falling in a
-  straight line while it sways, with a pale ring so white flakes stay visible on the light background;
+  straight line while it sways, in three depth buckets (small and hazy far away, big and sharp up
+  close), with a gradient edge that catches the light and a pale ring so white flakes stay visible on
+  the light background;
+- every animation is `transform` or `opacity` only, so the decoration never touches layout, and a
+  flake's glow is a gradient rather than stacked box-shadows: one paint per flake instead of three;
 - reduced motion drops the snow and the animation, and the footer switch turns the decoration off
   entirely.
 

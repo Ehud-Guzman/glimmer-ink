@@ -22,7 +22,10 @@ const makeFlakes = (count) =>
     // Bigger flakes are "closer": they fall faster, sway wider and look brighter.
     const depth = (size - 2.5) / 4.3;
     return {
-      near: size > 5.4,
+      // Three depth buckets, styled in season.css: hazy far flakes, sharp near
+      // ones, and everything in between left alone. Same flakes get the same
+      // treatment as before, so the storm looks the same, only deeper.
+      distance: depth > 0.67 ? "near" : depth < 0.3 ? "far" : undefined,
       x: `${random(0, 100).toFixed(1)}%`,
       size: `${size.toFixed(1)}px`,
       duration: `${(random(20, 28) - depth * 12).toFixed(1)}s`,
@@ -61,7 +64,7 @@ export default function Snowfall() {
       {flakes.map((flake, index) => (
         <i
           key={index}
-          className={flake.near ? "near" : undefined}
+          className={flake.distance}
           style={{
             "--x": flake.x,
             "--s": flake.size,
