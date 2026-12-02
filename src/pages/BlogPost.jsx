@@ -74,7 +74,7 @@ const BlogPost = () => {
         jsonLd={pageSchema}
       />
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+      <article className="container-page max-w-3xl py-10 md:py-16">
         {/* Back link */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}

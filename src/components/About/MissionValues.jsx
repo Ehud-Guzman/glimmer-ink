@@ -35,7 +35,7 @@ const commitments = [
 ];
 
 const MissionValues = () => (
-  <section className="py-10 md:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+  <section className="py-10 md:py-14 container-page">
     <div className="max-w-2xl mb-8">
       <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
         How I work

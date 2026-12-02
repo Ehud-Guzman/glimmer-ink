@@ -54,7 +54,7 @@ const WebDeveloperBusia = () => {
       <SEOHead {...pageSeo.busia} jsonLd={PAGE_SCHEMA} />
 
       {/* ── HERO ─────────────────────────────── */}
-      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 pb-12 md:pt-16 md:pb-16">
+      <section className="relative overflow-hidden pt-10 pb-12 md:pt-16 md:pb-16">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div
             className="absolute inset-0"
@@ -69,7 +69,7 @@ const WebDeveloperBusia = () => {
           <div className="absolute -top-24 right-[8%] w-96 h-96 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative container-page max-w-5xl">
           <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
             <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
             <MapPin className="h-4 w-4 -ml-1" aria-hidden="true" />
@@ -129,8 +129,8 @@ const WebDeveloperBusia = () => {
       </section>
 
       {/* ── WHAT I BUILD ─────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
+        <div className="container-page">
           <div className="max-w-2xl mb-8">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">What I build</p>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
@@ -170,8 +170,8 @@ const WebDeveloperBusia = () => {
 
       {/* ── LOCAL PROOF ──────────────────────── */}
       {itoya && (
-        <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <section className="py-12 md:py-16">
+          <div className="container-page grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 shadow-xl bg-white dark:bg-gray-900">
               <SafeImage
                 src={itoya.thumbnail}
@@ -216,8 +216,8 @@ const WebDeveloperBusia = () => {
       )}
 
       {/* ── WHO + WHERE ──────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+      <section className="py-12 md:py-14 bg-white dark:bg-gray-900/40 border-y border-gray-200 dark:border-gray-800">
+        <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">Who it&apos;s for</p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold mb-5">Businesses I can help in {LOCATION.town}</h2>
@@ -260,8 +260,8 @@ const WebDeveloperBusia = () => {
       </section>
 
       {/* ── PROCESS ──────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 md:py-16">
+        <div className="container-page">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">How it works</p>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-8">From first chat to live website</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -280,8 +280,8 @@ const WebDeveloperBusia = () => {
       <ServiceFAQs faqs={localFaqs} subtitle={`Common questions from businesses in ${LOCATION.town}`} />
 
       {/* ── CTA ──────────────────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
+      <section className="container-page pb-16">
+        <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
             Ready to get your {LOCATION.town} business online?
           </h2>

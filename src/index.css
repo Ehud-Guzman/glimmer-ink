@@ -83,6 +83,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Paint the root as well as the body so overscroll and the strip behind the
+   sticky header never flash white while in dark mode. */
+html {
+  background-color: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgb(37 99 235 / 0.18);
+}
+
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -142,5 +153,59 @@ a:hover {
   
   .dark .tech-border {
     @apply border-gray-700;
+  }
+}
+
+/* ----------------------------------- */
+/*  Page container                     */
+/* ----------------------------------- */
+/*
+  One container for every page-level section, so the content edge lands in the
+  same place on every route.
+
+  A fixed max-w-7xl (1280px) left 320px of empty space on either side of a
+  1920px monitor — that is what made the site look stranded on large displays.
+  The container keeps growing past 1280px and the gutters grow with it:
+
+    below 1536px   content 1280px · gutters 16 / 24 / 32px
+    1536px and up  content 1440px · gutters 40px
+    1920px and up  content 1600px · gutters 56px
+
+  For reading-heavy blocks add a narrower max-w-* utility next to it, e.g.
+  `container-page max-w-3xl`. Utilities are emitted after the components layer,
+  so the utility wins and the container only supplies the gutter.
+*/
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .container-page {
+      max-width: 90rem;
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .container-page {
+      max-width: 100rem;
+      padding-inline: 3.5rem;
+    }
   }
 }

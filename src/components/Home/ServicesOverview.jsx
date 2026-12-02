@@ -13,8 +13,8 @@ const offerings = [
 
 
 const ServicesOverview = () => (
-  <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16 bg-background-light dark:bg-background-dark">
-    <div className="max-w-7xl mx-auto">
+  <section className="py-12 md:py-16 bg-background-light dark:bg-background-dark">
+    <div className="container-page">
       <div className="max-w-2xl mb-8">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">What I build</p>
         <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-text-light dark:text-text-dark">

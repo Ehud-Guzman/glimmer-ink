@@ -29,7 +29,7 @@ const ProcessSection = () => {
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-background-dark" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-page">
         <div className="text-center mb-12">
           <motion.span
             className="inline-block mb-3 text-sm font-semibold uppercase tracking-wider text-primary dark:text-primary-light"

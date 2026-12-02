@@ -30,7 +30,7 @@ const AboutCTASection = () => {
   ];
 
   return (
-    <section className="py-10 md:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+    <section className="py-10 md:py-14 container-page">
       <div className="bg-gradient-to-r from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 
                     rounded-3xl p-8 md:p-12 border border-primary/20 dark:border-primary/30">
         <div className="text-center mb-10">

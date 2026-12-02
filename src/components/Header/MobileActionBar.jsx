@@ -6,7 +6,7 @@ import { MessageCircle, Phone } from "lucide-react";
 export default function MobileActionBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-950/95 backdrop-blur px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-950/95 backdrop-blur px-4 sm:px-6 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       role="region"
       aria-label="Quick contact"
     >

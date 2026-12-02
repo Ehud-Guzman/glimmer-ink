@@ -17,7 +17,7 @@ export default function SeasonBar() {
   return (
     <div className="season-bar" {...(!show ? { "aria-hidden": "true", inert: "" } : {})}>
       {show && (
-        <div className="season-bar__inner mx-auto flex h-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="season-bar__inner container-page flex h-full items-center gap-3">
           <p className="flex min-w-0 flex-1 items-center justify-center gap-2 text-xs font-medium sm:text-[13px]">
             <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--season-gold)]" aria-hidden="true" />
             <span className="truncate sm:hidden">{copy.short}</span>

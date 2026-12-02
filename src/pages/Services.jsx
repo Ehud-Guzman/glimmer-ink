@@ -91,7 +91,7 @@ const Services = () => {
       <ServicesHero />
 
       {/* What I Build */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <section className="py-12 md:py-16 container-page">
         <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 font-display">
             What I Build
@@ -109,8 +109,8 @@ const Services = () => {
       </section>
 
       {/* Larger projects */}
-      <section className="px-4 sm:px-6 pb-4">
-        <div className="max-w-7xl mx-auto rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
+      <section className="container-page pb-4">
+        <div className="rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 items-center">
           <div className="min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
               Hotels, schools &amp; larger organisations
@@ -152,7 +152,7 @@ const Services = () => {
       </section>
 
       {/* Cost Estimator */}
-      <div id="estimator">
+      <div id="estimator" className="scroll-mt-20 lg:scroll-mt-24">
         <ServiceSelector />
       </div>
 

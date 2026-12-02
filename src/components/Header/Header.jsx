@@ -71,7 +71,7 @@ export default function Header({ isMenuOpen, setIsMenuOpen }) {
       <SeasonBar />
 
       {/* Fixed height, matching the page offset in App.jsx (pt-16 / lg:pt-20, plus the strip above) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex justify-between items-center">
+      <div className="container-page h-16 lg:h-20 flex justify-between items-center">
         <Logo />
 
         <DesktopNav toggleTheme={toggleTheme} />

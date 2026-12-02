@@ -24,7 +24,7 @@ const Blog = () => {
       <SEOHead {...pageSeo.blog} jsonLd={BLOG_SCHEMA} />
 
       {/* Hero */}
-      <section className="px-4 sm:px-6 max-w-4xl mx-auto pt-10 pb-8 md:pt-16 md:pb-10 animate-fade-up">
+      <section className="container-page max-w-4xl pt-10 pb-8 md:pt-16 md:pb-10 animate-fade-up">
         <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
           <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
           Blog
@@ -42,7 +42,7 @@ const Blog = () => {
       </section>
 
       {/* Posts */}
-      <section className="pb-16 px-4 sm:px-6 max-w-4xl mx-auto">
+      <section className="container-page max-w-4xl pb-16">
         <div className="space-y-8">
           {sorted.map((post, i) => (
             <motion.article

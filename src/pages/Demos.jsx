@@ -352,7 +352,7 @@ const Demos = () => {
           />
         </div>
 
-        <div className="relative max-w-5xl mx-auto px-4 md:px-6 pt-10 md:pt-16 pb-10 md:pb-14">
+        <div className="relative container-page max-w-6xl pt-10 md:pt-16 pb-10 md:pb-14">
           <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
             <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
             Demos
@@ -381,35 +381,37 @@ const Demos = () => {
         </div>
       </header>
 
-      <section className="px-4 md:px-6 pb-14 md:pb-20">
-        <div className="max-w-6xl mx-auto space-y-16 md:space-y-24">
+      <section className="pb-14 md:pb-20">
+        <div className="container-page max-w-6xl space-y-16 md:space-y-24">
           {demoProjects.map((project, index) => (
             <DemoRow key={project.slug} project={project} index={index} />
           ))}
         </div>
       </section>
 
-      <section className="px-4 md:px-6 pb-12 md:pb-16">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Want a system like this for your business?</h2>
-          <p className="text-gray-300 max-w-xl mx-auto mb-7">
-            Tell me how you run things today and I&apos;ll reply with honest advice and a clear quote in KES.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-            >
-              Start a project <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="https://wa.me/254746527253"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-            >
-              WhatsApp me
-            </a>
+      <section className="pb-12 md:pb-16">
+        <div className="container-page max-w-6xl">
+          <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Want a system like this for your business?</h2>
+            <p className="text-gray-300 max-w-xl mx-auto mb-7">
+              Tell me how you run things today and I&apos;ll reply with honest advice and a clear quote in KES.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
+              >
+                Start a project <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <a
+                href="https://wa.me/254746527253"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                WhatsApp me
+              </a>
+            </div>
           </div>
         </div>
       </section>

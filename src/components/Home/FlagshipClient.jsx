@@ -19,8 +19,8 @@ const FlagshipClient = () => {
   const isLive = flagship.status === "live" && /^https?:\/\//i.test(flagship.url ?? "");
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16 bg-background-light dark:bg-background-dark border-y border-gray-200 dark:border-gray-800">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-12 md:py-16 bg-background-light dark:bg-background-dark border-y border-gray-200 dark:border-gray-800">
+      <div className="container-page">
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
           <div className="min-w-0 relative">
             <div className="absolute -inset-3 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-15" aria-hidden="true" />

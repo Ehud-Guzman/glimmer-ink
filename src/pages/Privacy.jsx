@@ -124,7 +124,7 @@ const Privacy = () => (
   <div className="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark min-h-screen">
     <SEOHead {...pageSeo.privacy} />
 
-    <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+    <article className="container-page max-w-3xl pt-10 pb-16 md:pt-16 md:pb-24">
       <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
         <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
         Legal

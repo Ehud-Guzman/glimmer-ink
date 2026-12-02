@@ -78,7 +78,7 @@ const ServiceSelector = () => {
   }, [budget, estimate, selectedService]);
 
   return (
-    <section className="py-12 md:py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+    <section className="py-12 md:py-16 container-page max-w-5xl">
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-primary/10 dark:bg-primary/20 rounded-full">
           <Calculator className="w-4 h-4 text-primary-dark dark:text-primary-light" />
@@ -200,7 +200,7 @@ const ServiceSelector = () => {
 
         {/* ESTIMATE */}
         <div>
-          <div className="sticky top-8 bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-lg">
+          <div className="sticky top-20 lg:top-28 bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-lg">
             <h3 className="text-lg font-semibold mb-6">Estimated Cost</h3>
 
             <div className="grid grid-cols-2 gap-4 mb-6">

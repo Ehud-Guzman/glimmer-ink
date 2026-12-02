@@ -132,7 +132,7 @@ const CaseStudy = () => {
           />
         </div>
 
-        <div className="relative max-w-5xl mx-auto px-4 md:px-6 pt-8 md:pt-12 pb-8 md:pb-10">
+        <div className="relative container-page max-w-6xl pt-8 md:pt-12 pb-8 md:pb-10">
           <Link
             to="/work"
             className="inline-flex items-center gap-2 text-sm text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary-light transition-colors mb-5 group"
@@ -202,7 +202,7 @@ const CaseStudy = () => {
 
       {/* ── COVER IMAGE ──────────────────────── */}
       {cover && (
-        <div className="max-w-6xl mx-auto px-4 md:px-6 mb-12 md:mb-16">
+        <div className="container-page max-w-6xl mb-12 md:mb-16">
           <motion.button
             initial={false}
             animate={{ opacity: 1, y: 0 }}
@@ -235,7 +235,7 @@ const CaseStudy = () => {
       )}
 
       {/* ── NARRATIVE + SIDEBAR ──────────────── */}
-      <div className="max-w-6xl mx-auto px-4 md:px-6 pb-12 md:pb-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+      <div className="container-page max-w-6xl pb-12 md:pb-16 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
         <div className="lg:col-span-2 min-w-0 space-y-10 md:space-y-12">
           {project.challenge && (
             <section>
@@ -326,7 +326,7 @@ const CaseStudy = () => {
 
       {/* ── GALLERY ──────────────────────────── */}
       {gallery.length > 0 && (
-        <div className="max-w-6xl mx-auto px-4 md:px-6 pb-12 md:pb-16">
+        <div className="container-page max-w-6xl pb-12 md:pb-16">
           <SectionLabel>Screens</SectionLabel>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {gallery.map((img, idx) => (
@@ -353,44 +353,46 @@ const CaseStudy = () => {
       )}
 
       {/* ── NEXT PROJECT + CTA ───────────────── */}
-      <div className="px-4 md:px-6 pb-12 md:pb-16">
-        <div className="max-w-6xl mx-auto rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Have a similar project in mind?</h2>
-          <p className="text-gray-300 max-w-xl mx-auto mb-7">
-            Tell me what you need and I&apos;ll reply with honest advice and a clear quote in KES.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
-            >
-              Start a project <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="https://wa.me/254746527253"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-            >
-              WhatsApp me
-            </a>
+      <div className="pb-12 md:pb-16">
+        <div className="container-page max-w-6xl space-y-10">
+          <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">Have a similar project in mind?</h2>
+            <p className="text-gray-300 max-w-xl mx-auto mb-7">
+              Tell me what you need and I&apos;ll reply with honest advice and a clear quote in KES.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
+              >
+                Start a project <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href="https://wa.me/254746527253"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
+              >
+                WhatsApp me
+              </a>
+            </div>
           </div>
-        </div>
 
-        {nextProject && nextProject.slug !== project.slug && (
-          <Link
-            to={`/work/${nextProject.slug}`}
-            className="group mt-10 max-w-6xl mx-auto flex items-center justify-between gap-6 border-t border-gray-200 dark:border-gray-800 pt-8"
-          >
-            <span className="font-mono text-xs uppercase tracking-widest text-text-muted dark:text-gray-400">
-              Next case study
-            </span>
-            <span className="text-xl font-semibold font-display inline-flex items-center gap-2 group-hover:text-primary dark:group-hover:text-primary-light transition-colors">
-              {nextProject.title}
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </Link>
-        )}
+          {nextProject && nextProject.slug !== project.slug && (
+            <Link
+              to={`/work/${nextProject.slug}`}
+              className="group flex items-center justify-between gap-6 border-t border-gray-200 dark:border-gray-800 pt-8"
+            >
+              <span className="font-mono text-xs uppercase tracking-widest text-text-muted dark:text-gray-400">
+                Next case study
+              </span>
+              <span className="text-xl font-semibold font-display inline-flex items-center gap-2 group-hover:text-primary dark:group-hover:text-primary-light transition-colors">
+                {nextProject.title}
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* ── LIGHTBOX ─────────────────────────── */}

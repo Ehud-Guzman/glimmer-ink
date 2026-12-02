@@ -36,7 +36,7 @@ const ServicesCTASection = () => {
   ];
 
   return (
-    <section className="py-12 md:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <section className="py-12 md:py-20 container-page">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Column */}
         <motion.div

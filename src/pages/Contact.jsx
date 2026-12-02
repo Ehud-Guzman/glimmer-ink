@@ -16,7 +16,7 @@ const Contact = () => {
       <ContactHero />
 
       {/* Form + direct contact details (email, phone, WhatsApp, hours) */}
-      <section className="py-8 md:py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+      <section className="py-8 md:py-12 container-page">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <div className="min-w-0">
             <ContactForm />
@@ -28,7 +28,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <ContactTestimonials className="pt-4 pb-14 md:pb-20 px-4 sm:px-6" />
+      <ContactTestimonials className="pt-4 pb-14 md:pb-20" />
     </div>
   );
 };

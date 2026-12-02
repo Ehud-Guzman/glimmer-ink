@@ -153,7 +153,7 @@ const ServicesGallery = ({ mode = "full" }) => {
 
   return (
     <section className="py-12 md:py-16 bg-white dark:bg-background-dark">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="container-page">
         <div className={`text-center ${mode === "home" ? "mb-10" : "mb-16"}`}>
           {mode === "home" && (
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">

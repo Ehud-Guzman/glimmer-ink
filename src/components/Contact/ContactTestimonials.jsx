@@ -6,7 +6,7 @@ import { testimonials } from "@/data/testimonials";
 const ContactTestimonials = ({
   eyebrow = "Client feedback",
   title = "What clients say",
-  className = "py-12 md:py-16 px-4 sm:px-6",
+  className = "py-12 md:py-16",
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -23,7 +23,7 @@ const ContactTestimonials = ({
   };
 
   return (
-    <section className={`${className} max-w-7xl mx-auto`}>
+    <section className={`${className} container-page`}>
       <div className="text-center mb-8">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
           {eyebrow}

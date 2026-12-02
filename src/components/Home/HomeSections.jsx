@@ -14,7 +14,7 @@ const HomeSections = () => (
     <FlagshipClient />
 
     {/* ── FEATURED WORK ─────────────────────── */}
-    <section id="work">
+    <section id="work" className="scroll-mt-20 lg:scroll-mt-24">
       <ServicesGallery mode="home" />
     </section>
 
@@ -22,18 +22,18 @@ const HomeSections = () => (
     <ServicesOverview />
 
     {/* ── CLIENT FEEDBACK ───────────────────── */}
-    <ContactTestimonials className="pb-12 md:pb-16 px-4 sm:px-6" />
+    <ContactTestimonials className="pb-12 md:pb-16" />
 
     {/* ── LOCAL (Busia) ─────────────────────── */}
     <LocalSection />
 
     {/* ── PROCESS ───────────────────────────── */}
-    <section id="process">
+    <section id="process" className="scroll-mt-20 lg:scroll-mt-24">
       <ProcessSection />
     </section>
 
     {/* ── CTA ───────────────────────────────── */}
-    <section id="contact">
+    <section id="contact" className="scroll-mt-20 lg:scroll-mt-24">
       <CTASection />
     </section>
   </>

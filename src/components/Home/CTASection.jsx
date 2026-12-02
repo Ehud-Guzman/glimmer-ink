@@ -68,7 +68,7 @@ const CTASection = () => {
       
       <CodeBackground />
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative container-page">
         <motion.div
           className="bg-white dark:bg-gray-900 rounded-2xl p-8 md:p-12 border border-gray-200 dark:border-gray-800 shadow-2xl"
           initial={{ opacity: 0, y: 40 }}

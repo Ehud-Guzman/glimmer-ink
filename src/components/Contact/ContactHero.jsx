@@ -9,7 +9,7 @@ const facts = [
 ];
 
 const ContactHero = () => (
-  <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 pb-6 md:pt-16 md:pb-8">
+  <section className="relative overflow-hidden pt-10 pb-6 md:pt-16 md:pb-8">
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div
         className="absolute inset-0"
@@ -24,7 +24,7 @@ const ContactHero = () => (
       <div className="absolute -top-24 right-[8%] w-96 h-96 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />
     </div>
 
-    <div className="relative max-w-7xl mx-auto animate-fade-up">
+    <div className="relative container-page animate-fade-up">
       <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
         <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
         Contact

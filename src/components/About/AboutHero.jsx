@@ -28,7 +28,7 @@ const highlights = [
 ];
 
 const AboutHero = () => (
-  <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-10 pb-10 md:pt-16 md:pb-14">
+  <section className="relative overflow-hidden pt-10 pb-10 md:pt-16 md:pb-14">
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div
         className="absolute inset-0"
@@ -43,7 +43,7 @@ const AboutHero = () => (
       <div className="absolute -top-24 left-[6%] w-96 h-96 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />
     </div>
 
-    <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div className="relative container-page grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
       <div className="min-w-0 animate-fade-up">
         <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
           <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />

@@ -42,8 +42,8 @@ const steps = [
 
 const ProcessTimeline = () => {
   return (
-    <section className="py-12 md:py-20 px-4 sm:px-6 bg-white dark:bg-gray-800">
-      <div className="max-w-6xl mx-auto">
+    <section className="py-12 md:py-20 bg-white dark:bg-gray-800">
+      <div className="container-page">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 font-display">
             How a Project Works

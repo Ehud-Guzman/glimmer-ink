@@ -20,7 +20,7 @@ const WorkHero = ({ projects = [] }) => {
   ];
 
   return (
-    <section className="relative pt-6 pb-8 md:pt-10 md:pb-10 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
+    <section className="relative pt-6 pb-8 md:pt-10 md:pb-10 container-page overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl" />

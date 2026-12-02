@@ -40,7 +40,7 @@ const HeroSection = () => {
         <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-accent/5 dark:bg-accent/10 blur-3xl" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10 lg:gap-14">
+      <div className="relative z-10 w-full container-page flex flex-col md:flex-row items-center gap-10 lg:gap-14 2xl:gap-16">
         {/* Left: Hero Text */}
         <div className="flex-1 w-full text-left animate-fade-up">
           {/* Role + location (mono eyebrow, doubles as the local-SEO signal) */}
@@ -50,7 +50,7 @@ const HeroSection = () => {
           </p>
 
           {/* Headline */}
-          <h1 className="font-display text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] font-bold mb-4 tracking-tight text-balance">
+          <h1 className="font-display text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.4rem] 2xl:text-[3.75rem] font-bold mb-4 tracking-tight text-balance">
             <span className="block text-text-light dark:text-text-dark">
               Custom websites, web apps
             </span>
@@ -134,7 +134,7 @@ const HeroSection = () => {
 
         {/* Right: Illustration inside a browser window */}
         <div className="w-full md:w-auto flex justify-center md:justify-end animate-fade-left pb-6 md:pb-0">
-          <div className="relative w-full md:max-w-md">
+          <div className="relative w-full md:max-w-md lg:max-w-lg 2xl:max-w-xl">
             <div className="season-halo-swap absolute -inset-4 bg-gradient-to-r from-primary to-primary-light dark:from-primary-dark dark:to-primary rounded-2xl blur-xl opacity-20" aria-hidden="true" />
             <div className="season-halo" aria-hidden="true" />
 
@@ -153,7 +153,7 @@ const HeroSection = () => {
               <img
                 src="/images/illustration.webp"
                 srcSet="/images/illustration-400.webp 400w, /images/illustration-800.webp 800w, /images/illustration.webp 1200w"
-                sizes="(max-width: 768px) 100vw, 448px"
+                sizes="(max-width: 768px) 100vw, (min-width: 1536px) 576px, 512px"
                 alt="GlimmerInk design and development showcase"
                 width="1200"
                 height="675"

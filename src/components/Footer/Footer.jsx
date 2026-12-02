@@ -37,7 +37,7 @@ const Footer = () => {
   return (
     <footer className="relative bg-white dark:bg-gray-950 border-t border-border-light dark:border-border-dark pb-16 md:pb-0">
       <div className="season-ribbon" aria-hidden="true" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 md:pt-16">
+      <div className="container-page pt-12 pb-8 md:pt-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-3 min-w-0">

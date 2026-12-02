@@ -29,7 +29,7 @@ const NotFound = () => {
   const { pathname } = useLocation();
 
   return (
-    <div className="px-4 sm:px-6 py-16 md:py-24 max-w-3xl mx-auto">
+    <div className="container-page max-w-3xl py-16 md:py-24">
       <SEOHead
         title="Page not found"
         description="This page does not exist. Explore the GlimmerInk Creations portfolio, services and case studies instead."
@@ -74,10 +74,26 @@ function AppShell() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
-  // Scroll to top on page change
+  // Scroll to top (or to the #anchor target) on page change. The CSS
+  // `scroll-behavior: smooth` in index.css would otherwise animate that jump,
+  // so it is switched off for the duration of the reset.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+
+    const target = location.hash
+      ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      : null;
+
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    root.style.scrollBehavior = previous;
+  }, [location.pathname, location.hash]);
 
   // Analytics
   useEffect(() => {
