@@ -51,8 +51,14 @@ const lowPriorityEntry = () => ({
     order: "post",
     handler: (html) =>
       html
-        .replace(/<script type="module" crossorigin src=/g, '<script type="module" crossorigin fetchpriority="low" src=')
-        .replace(/<link rel="modulepreload" crossorigin href=/g, '<link rel="modulepreload" crossorigin fetchpriority="low" href='),
+        .replace(
+          /<script type="module" crossorigin src=/g,
+          '<script type="module" crossorigin fetchpriority="low" src='
+        )
+        .replace(
+          /<link rel="modulepreload" crossorigin href=/g,
+          '<link rel="modulepreload" crossorigin fetchpriority="low" href='
+        ),
   },
 });
 
@@ -87,7 +93,13 @@ export default defineConfig(({ isSsrBuild }) => ({
         manualChunks: isSsrBuild
           ? undefined
           : {
-              "vendor-react": ["react", "react-dom", "react-router-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
+              "vendor-react": [
+                "react",
+                "react-dom",
+                "react-router-dom",
+                "react/jsx-runtime",
+                "react/jsx-dev-runtime",
+              ],
               "vendor-email": ["@emailjs/browser"],
             },
       },
@@ -95,11 +107,11 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   server: {
     host: "localhost", // ensures WS connects to localhost
-    port: 5173,        // same as default, but explicit
-    strictPort: true,  // fail if port is taken
-    open: true,        // opens browser automatically
+    port: 5173, // same as default, but explicit
+    strictPort: true, // fail if port is taken
+    open: true, // opens browser automatically
     hmr: {
-      protocol: "ws",  // force WebSocket
+      protocol: "ws", // force WebSocket
       host: "localhost",
       port: 5173,
     },

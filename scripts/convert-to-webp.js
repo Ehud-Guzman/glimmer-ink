@@ -32,9 +32,7 @@ for (const file of toConvert) {
   const origKB = ((await stat(file)).size / 1024).toFixed(0);
   const newKB = ((await stat(webpPath)).size / 1024).toFixed(0);
   const saved = (((origKB - newKB) / origKB) * 100).toFixed(0);
-  console.log(
-    `  ${relative(PUBLIC_DIR, file).padEnd(60)} ${origKB}KB → ${newKB}KB  (-${saved}%)`
-  );
+  console.log(`  ${relative(PUBLIC_DIR, file).padEnd(60)} ${origKB}KB → ${newKB}KB  (-${saved}%)`);
 }
 
 console.log("\nDone! You can now delete the originals if desired.");

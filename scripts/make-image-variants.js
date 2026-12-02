@@ -25,7 +25,8 @@ const TWIN_THRESHOLD = 1000;
 const MID_WIDTH = 960;
 const MID_THRESHOLD = 1300;
 const SKIP_DIRS = new Set(["og"]);
-const isTwin = (file) => file.endsWith(`-${TWIN_WIDTH}.webp`) || file.endsWith(`-${MID_WIDTH}.webp`);
+const isTwin = (file) =>
+  file.endsWith(`-${TWIN_WIDTH}.webp`) || file.endsWith(`-${MID_WIDTH}.webp`);
 // The hero illustration and logos have their own sizing (see HeroSection, resize-images.js).
 const hasOwnSizes = (file) => /illustration|logo/i.test(file);
 
@@ -60,7 +61,11 @@ for (const file of files) {
     const mid = file.replace(/\.webp$/, `-${MID_WIDTH}.webp`);
     await sharp(file).resize({ width: MID_WIDTH }).webp({ quality: 78 }).toFile(mid);
   }
-  meta[url] = wantsMid ? [width, height, TWIN_WIDTH, MID_WIDTH] : wantsTwin ? [width, height, TWIN_WIDTH] : [width, height];
+  meta[url] = wantsMid
+    ? [width, height, TWIN_WIDTH, MID_WIDTH]
+    : wantsTwin
+      ? [width, height, TWIN_WIDTH]
+      : [width, height];
 }
 
 const body = Object.entries(meta)
@@ -79,4 +84,6 @@ export default imageMeta;
 `
 );
 
-console.log(`Wrote ${Object.keys(meta).length} entries to ${relative(join(__dirname, ".."), OUT_FILE)}`);
+console.log(
+  `Wrote ${Object.keys(meta).length} entries to ${relative(join(__dirname, ".."), OUT_FILE)}`
+);

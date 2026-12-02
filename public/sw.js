@@ -10,7 +10,6 @@ const PRECACHE_URLS = [
   "/favicon.svg",
   "/favicon_io/android-chrome-192x192.png",
   "/favicon_io/android-chrome-512x512.png",
-  "/images/Glimmer-OG.jpg",
   "/manifest.webmanifest",
 ];
 

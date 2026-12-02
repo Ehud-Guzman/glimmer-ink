@@ -1,0 +1,13 @@
+# Build output and tool caches: never worth formatting, never committed.
+node_modules
+dist
+dist-ssr
+coverage
+.lighthouseci
+
+# Generated: scripts/make-image-variants.js rewrites this from the files on disk,
+# and scripts/prerender.js stamps the service worker cache version.
+src/data/imageMeta.js
+public/sw.js
+public/sitemap.xml
+package-lock.json

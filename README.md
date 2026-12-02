@@ -12,16 +12,17 @@ correctly without JavaScript. React only adds the interactive layer on top of th
 
 ## Stack
 
-| Concern   | Choice                                                          |
-| --------- | --------------------------------------------------------------- |
-| UI        | React 18, React Router 6                                        |
-| Build     | Vite 7 — client build, SSR build, then a prerender pass         |
+| Concern   | Choice                                                           |
+| --------- | ---------------------------------------------------------------- |
+| UI        | React 18, React Router 6                                         |
+| Build     | Vite 7 — client build, SSR build, then a prerender pass          |
 | Styling   | Tailwind CSS 3 (+ `forms`, `typography`, `aspect-ratio` plugins) |
-| Animation | Framer Motion and CSS keyframes, both respecting reduced motion |
+| Animation | Framer Motion and CSS keyframes, both respecting reduced motion  |
 | Icons     | `lucide-react`                                                   |
-| Forms     | EmailJS browser SDK                                             |
+| Forms     | EmailJS browser SDK                                              |
 | Hosting   | Netlify (`netlify.toml` headers, `public/_redirects`)            |
-| Analytics | Google Analytics 4, deferred until first interaction            |
+| Analytics | Google Analytics 4, consent-gated and deferred                   |
+| Quality   | ESLint 9 (flat config), Prettier, Lighthouse CI                  |
 
 ## Getting started
 
@@ -37,16 +38,18 @@ why CI and local builds do not need real credentials.
 
 ## Scripts
 
-| Script                   | What it does                                                         |
-| ------------------------ | -------------------------------------------------------------------- |
-| `npm run dev`            | Vite dev server with HMR                                             |
-| `npm run build`          | Client build → SSR build → prerender all routes → `dist/`            |
-| `npm run preview`        | Serve the built `dist/` locally                                      |
-| `npm run lint`           | ESLint 9 flat config over `src/`, `scripts/` and config files        |
-| `npm run image-variants` | Build responsive twins for new screenshots, refresh `imageMeta.js`   |
-| `npm run convert-images` | Convert source images to WebP                                        |
-| `npm run resize-images`  | Resize oversized source images                                       |
-| `npm run make-favicons`  | Regenerate the favicon / app-icon set                                |
+| Script                   | What it does                                                       |
+| ------------------------ | ------------------------------------------------------------------ |
+| `npm run dev`            | Vite dev server with HMR                                           |
+| `npm run build`          | Client build → SSR build → prerender all routes → `dist/`          |
+| `npm run preview`        | Serve the built `dist/` locally                                    |
+| `npm run lint`           | ESLint 9 flat config over `src/`, `scripts/` and config files      |
+| `npm run format`         | Prettier, writing changes                                          |
+| `npm run format:check`   | Prettier in check mode (what CI runs)                              |
+| `npm run image-variants` | Build responsive twins for new screenshots, refresh `imageMeta.js` |
+| `npm run convert-images` | Convert source images to WebP                                      |
+| `npm run resize-images`  | Resize oversized source images                                     |
+| `npm run make-favicons`  | Regenerate the favicon / app-icon set                              |
 
 Two asset generators are run by hand rather than through npm, because they are only needed when
 copy or the mark changes: `node scripts/generate-og.js` (1200×630 social cards; needs
@@ -62,7 +65,9 @@ src/
     Header/         sticky header, desktop nav, mobile menu, action bar
     Footer/ Season/ SEO/ ui/                shared pieces and primitives
   data/             projects, services, posts, pricing, seasons, imageMeta
-  utils/            analytics, route preloaders, helpers
+  utils/            analytics, consent, season, route preloaders, helpers
+  index.css         Tailwind entry plus the container-page and button layers
+  season.css        the seasonal theme (see below)
 scripts/
   prerender.js      renders every route with the SSR bundle, rewrites head tags, writes sitemap
   make-image-variants.js, convert-to-webp.js, resize-images.js, generate-og.js
@@ -90,6 +95,10 @@ These keep the layout predictable as pages are added:
   `container-page` — the gutter doubles. Apply it at section level so full-bleed backgrounds still
   span the viewport. Reading columns use `container-page max-w-3xl|4xl|5xl`; the utility wins over
   the component layer, so the container only supplies the gutter.
+- **Buttons** are `btn-primary` and `btn-outline` (`src/index.css`). They carry the shared type,
+  radius, padding and focus ring, so an action looks the same on every page. Pass size or shape
+  utilities only where a spot really differs (`btn-primary rounded-full px-4 py-2 text-sm`); the
+  utilities layer is emitted after the component layer, so the override always wins.
 - **Section rhythm** is `py-12 md:py-16 2xl:py-24` for content sections and
   `py-20 md:py-32 2xl:py-40` for the closing CTA. Vertical spacing grows with the container, so
   wide screens do not look cramped.
@@ -98,14 +107,47 @@ These keep the layout predictable as pages are added:
   `Work`) step to `lg:text-6xl`, and reading pages (`Blog`, `Privacy`, 404) stop at `text-5xl`.
 - **Colour** always ships as a pair: a light utility with its `dark:` counterpart, or the
   `text-text-light` / `text-text-dark` tokens. The theme is applied by an inline script in
-  `index.html` before first paint, so there is no flash and no hydration mismatch.
+  `index.html` before first paint — a saved choice if there is one, otherwise the operating
+  system's `prefers-color-scheme` — so there is no flash and no hydration mismatch.
 - **Anchors** that can be linked to need `scroll-mt-20 lg:scroll-mt-24` to clear the sticky header.
+
+## Seasonal theme
+
+`src/data/seasons.js` holds the dated seasons, the offer and the copy; the `season-boot` plugin in
+`vite.config.js` inlines `resolveSeason()` into `index.html` so the right attributes are on `<html>`
+before first paint. `src/season.css` and `src/components/Season/` do the rest.
+
+- Preview any season at any time with `?season=christmas` (add `&phase=newyear` for a later phase)
+  and switch it off with `?season=off`; the choice lasts for the browser session.
+- Visitors can hide the decoration from the footer (`FestiveSwitch`), close the announcement bar, or
+  turn just the snow off. Those choices are remembered in `localStorage`.
+- Nothing outside a season is affected: the theme hangs off `html[data-season]`, and out of season
+  `--season-bar-h` is `0px`, so the layout and the prerendered markup are exactly what they were.
+
+Christmas is deliberately restrained, because a novelty overlay undercuts the work on show:
+
+- deep burgundy (`#4d1120`) and champagne gold (`#e3c27c`) instead of pillar-box red and lemon
+  yellow; blue stays the brand colour underneath, and the accents only appear in the bar, the glow
+  and the badge;
+- a mono-colour garland — mixed red/green/blue bulbs read as a fairground;
+- hairlines instead of stripes (the footer is a gold rule, not a candy cane), one soft warm glow
+  instead of a tri-colour rainbow, and nothing stuck on the logo;
+- slow, small motion (4–6 s cycles, a few degrees) that never competes with the hero headline;
+- reduced motion keeps the palette and drops every animation.
+
+Adding another season means adding an entry to `SEASONS`, `SEASON_FEATURES`, `SEASON_OFFERS` and
+`SEASON_COPY`; the bar, the toggles and the offer plumbing pick it up without further changes.
 
 ## Images
 
 Add a screenshot, run `npm run image-variants`, and commit the generated twins plus
 `src/data/imageMeta.js`. `SafeImage` uses that metadata for intrinsic `width`/`height` (zero layout
 shift) and to pick the right variant, so no image should be dropped in without it.
+
+`public/` holds two logo files, named for their job: `logo-blue.webp` (header, footer, mobile menu)
+and `logo-mark.webp` (the small About avatar). `public/favicon_io/` is the generated app-icon set
+referenced by `manifest.webmanifest`, `index.html` and the service worker — regenerate it with
+`npm run make-favicons` rather than editing those files by name.
 
 ## SEO, performance and accessibility
 
@@ -116,14 +158,16 @@ shift) and to pick the right variant, so no image should be dropped in without i
 - The header, mobile menu and forms carry explicit ARIA labels, focus management and visible focus
   rings; a skip link precedes the header; all motion is disabled under
   `prefers-reduced-motion: reduce`; and a `<noscript>` banner explains what needs JavaScript.
-- Google Analytics loads on first interaction (or 8s after load) instead of blocking the main
-  thread.
+- Google Analytics is off until the visitor agrees in the consent banner (choice remembered, and
+  changeable from the footer via **Analytics settings**). Even after consent it loads on first
+  interaction rather than blocking the main thread.
 
 ## Deployment
 
 Pushes to `main` deploy through Netlify (`npm run build`, publish `dist`).
-`.github/workflows/ci.yml` runs lint plus a full prerender build on every push and pull request, so
-a broken page fails there first.
+`.github/workflows/ci.yml` runs lint, a Prettier check and a full prerender build on every push and
+pull request, then a Lighthouse CI pass over the prerendered output: accessibility, SEO and best
+practices are hard gates, while performance is a warning because shared runners are noisy.
 
 `netlify.toml` sets the CSP and the long-lived cache headers. **If you add a third-party script,
 font, image host or API, add its origin to the matching `Content-Security-Policy` directive in
@@ -131,8 +175,10 @@ font, image host or API, add its origin to the matching `Content-Security-Policy
 
 ## Conventions
 
-- ESLint (flat config) must pass; there is no formatter step, so match the surrounding style.
-- `.editorconfig` and `.gitattributes` keep whitespace and line endings consistent: 2-space
-  indent, UTF-8, CRLF in the working tree, LF in the repository.
+- `npm run lint` and `npm run format:check` must both pass; run `npm run format` before committing.
+  Prettier settings live in `.prettierrc.json`, and `.prettierignore` keeps generated files
+  (`imageMeta.js`, `sw.js`, `sitemap.xml`) out of the loop.
+- `.editorconfig` and `.gitattributes` keep whitespace and line endings consistent: 2-space indent,
+  UTF-8, CRLF in the working tree, LF in the repository. Prettier's `endOfLine: "auto"` means it
+  never rewrites a file to the other style.
 - Node `^20.19.0 || >=22.12.0` (Vite 7 requirement) — also pinned in `package.json#engines`.
-

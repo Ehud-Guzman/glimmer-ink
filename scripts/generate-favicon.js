@@ -22,10 +22,7 @@ async function generateFavicons() {
   ];
 
   for (const { size, name } of sizes) {
-    await sharp(svgBuffer)
-      .resize(size, size)
-      .png()
-      .toFile(`public/${name}`);
+    await sharp(svgBuffer).resize(size, size).png().toFile(`public/${name}`);
     console.log(`Generated ${name}`);
   }
 

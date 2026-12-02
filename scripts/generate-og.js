@@ -16,21 +16,60 @@ import sharp from "sharp";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT = join(ROOT, "public/images/og");
-const CHROME =
-  process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
 const font = (file) => pathToFileURL(join(ROOT, "public/fonts", file)).href;
 const logo = `data:image/webp;base64,${readFileSync(join(ROOT, "public/images/logo-blue.webp")).toString("base64")}`;
 
 const cards = [
-  { name: "home", eyebrow: "Web developer · Busia, Kenya", title: "Custom websites, web apps & business systems.", sub: "Fast, mobile-first builds with clear pricing in KES." },
-  { name: "work", eyebrow: "Selected work", title: "Live client websites and business systems.", sub: "Hospitality, trading, retail and legal." },
-  { name: "demos", eyebrow: "Try the demos", title: "Live systems you can click through.", sub: "Sample data, no sign-up. See how it works before you commission it." },
-  { name: "services", eyebrow: "Services", title: "Development services built around your business.", sub: "Websites, online shops and systems. From KES 20,000." },
-  { name: "about", eyebrow: "About · Busia, Kenya", title: "Web developer in Busia, building for businesses across Kenya.", sub: "Ehud Mwai · GlimmerInk Creations" },
-  { name: "contact", eyebrow: "Contact", title: "Tell me what you need. Get a clear quote.", sub: "Reply within 24 hours · Busia, Kenya" },
-  { name: "blog", eyebrow: "Blog", title: "Practical advice for businesses getting online in Kenya.", sub: "Website pricing, local SEO and web design." },
-  { name: "busia", eyebrow: "Busia County, Kenya", title: "Web developer in Busia, Kenya.", sub: "Business websites, online shops and custom systems." },
+  {
+    name: "home",
+    eyebrow: "Web developer · Busia, Kenya",
+    title: "Custom websites, web apps & business systems.",
+    sub: "Fast, mobile-first builds with clear pricing in KES.",
+  },
+  {
+    name: "work",
+    eyebrow: "Selected work",
+    title: "Live client websites and business systems.",
+    sub: "Hospitality, trading, retail and legal.",
+  },
+  {
+    name: "demos",
+    eyebrow: "Try the demos",
+    title: "Live systems you can click through.",
+    sub: "Sample data, no sign-up. See how it works before you commission it.",
+  },
+  {
+    name: "services",
+    eyebrow: "Services",
+    title: "Development services built around your business.",
+    sub: "Websites, online shops and systems. From KES 20,000.",
+  },
+  {
+    name: "about",
+    eyebrow: "About · Busia, Kenya",
+    title: "Web developer in Busia, building for businesses across Kenya.",
+    sub: "Ehud Mwai · GlimmerInk Creations",
+  },
+  {
+    name: "contact",
+    eyebrow: "Contact",
+    title: "Tell me what you need. Get a clear quote.",
+    sub: "Reply within 24 hours · Busia, Kenya",
+  },
+  {
+    name: "blog",
+    eyebrow: "Blog",
+    title: "Practical advice for businesses getting online in Kenya.",
+    sub: "Website pricing, local SEO and web design.",
+  },
+  {
+    name: "busia",
+    eyebrow: "Busia County, Kenya",
+    title: "Web developer in Busia, Kenya.",
+    sub: "Business websites, online shops and custom systems.",
+  },
 ];
 
 const html = (card) => `<!doctype html><html><head><meta charset="utf-8"><style>

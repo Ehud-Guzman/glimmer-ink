@@ -15,7 +15,7 @@ export default {
       colors: {
         // Minimal tech palette
         primary: {
-          DEFAULT: "#2563EB",    // Clean blue
+          DEFAULT: "#2563EB", // Clean blue
           light: "#60A5FA",
           dark: "#1D4ED8",
         },
@@ -33,7 +33,7 @@ export default {
         border: {
           light: "#E5E5E5",
           dark: "#334155",
-        }
+        },
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out",
@@ -57,8 +57,8 @@ export default {
         },
       },
       boxShadow: {
-        "subtle": "0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)",
-        "card": "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
+        subtle: "0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)",
+        card: "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
       },
     },
   },

@@ -53,7 +53,9 @@ const ssrModule = existsSync(SSR_ENTRY) ? await import(pathToFileURL(SSR_ENTRY).
 const render = ssrModule?.render ?? null;
 
 if (!render) {
-  console.warn("! dist-ssr/entry-server.js missing - prerendering <head> metadata only, no body content.");
+  console.warn(
+    "! dist-ssr/entry-server.js missing - prerendering <head> metadata only, no body content."
+  );
 }
 
 const resolveImage = (image) => (image ? new URL(image, `${SITE_URL}/`).toString() : DEFAULT_IMAGE);
@@ -148,7 +150,8 @@ const replaceTag = (html, pattern, value) =>
 
 const escapeAttr = (str) => String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-const escapeXml = (str) => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escapeXml = (str) =>
+  String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // index.html preloads the home hero illustration so the browser starts fetching
 // it before the CSS arrives. No other page renders that file, and a
@@ -170,7 +173,9 @@ const schemaTag = (blocks) => {
   if (list.length === 0) return "";
 
   const payload =
-    list.length === 1 ? list[0] : { "@context": "https://schema.org", "@graph": list.map(stripContext) };
+    list.length === 1
+      ? list[0]
+      : { "@context": "https://schema.org", "@graph": list.map(stripContext) };
 
   // Escape "<" so data can never terminate the script tag early.
   const json = JSON.stringify(payload).replace(/</g, "\\u003c");
@@ -185,11 +190,19 @@ const withHead = (html, { path, image, schema }, title, description) => {
   out = replaceTag(out, /(<meta name="description" content=")([^"]*)(")/, escapeAttr(description));
   out = replaceTag(out, /(<link rel="canonical" href=")([^"]*)(")/, canonical(path));
   out = replaceTag(out, /(<meta property="og:title" content=")([^"]*)(")/, escapeAttr(title));
-  out = replaceTag(out, /(<meta property="og:description" content=")([^"]*)(")/, escapeAttr(description));
+  out = replaceTag(
+    out,
+    /(<meta property="og:description" content=")([^"]*)(")/,
+    escapeAttr(description)
+  );
   out = replaceTag(out, /(<meta property="og:url" content=")([^"]*)(")/, canonical(path));
   out = replaceTag(out, /(<meta property="og:image" content=")([^"]*)(")/, image || DEFAULT_IMAGE);
   out = replaceTag(out, /(<meta name="twitter:title" content=")([^"]*)(")/, escapeAttr(title));
-  out = replaceTag(out, /(<meta name="twitter:description" content=")([^"]*)(")/, escapeAttr(description));
+  out = replaceTag(
+    out,
+    /(<meta name="twitter:description" content=")([^"]*)(")/,
+    escapeAttr(description)
+  );
   out = replaceTag(out, /(<meta name="twitter:image" content=")([^"]*)(")/, image || DEFAULT_IMAGE);
   out = out.replace("</head>", () => `${schemaTag(schema)}  </head>`);
 
@@ -222,7 +235,11 @@ let notFoundHtml = withHead(
   `Page not found | ${SITE_NAME}`,
   "This page does not exist. Explore the GlimmerInk Creations portfolio, services and case studies instead."
 );
-notFoundHtml = replaceTag(notFoundHtml, /(<meta name="robots" content=")([^"]*)(")/, "noindex, follow");
+notFoundHtml = replaceTag(
+  notFoundHtml,
+  /(<meta name="robots" content=")([^"]*)(")/,
+  "noindex, follow"
+);
 notFoundHtml = dropHomeHeroPreload(notFoundHtml);
 
 if (render) {
@@ -272,7 +289,9 @@ if (existsSync(SW_PATH)) {
   const stamped = sw.split("__BUILD_VERSION__").join(fingerprint);
 
   if (stamped === sw) {
-    console.warn("! sw.js has no build version placeholder - returning visitors may get stale files.");
+    console.warn(
+      "! sw.js has no build version placeholder - returning visitors may get stale files."
+    );
   } else {
     writeFileSync(SW_PATH, stamped);
     console.log(`Stamped service worker cache version ${fingerprint}`);

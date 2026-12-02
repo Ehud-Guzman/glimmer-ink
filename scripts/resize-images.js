@@ -16,10 +16,10 @@ const PUBLIC_DIR = join(__dirname, "../public/images");
 
 // Max display width rules — first match wins, fallback is last entry
 const rules = [
-  { test: (f) => f.includes("logo"),         maxWidth: 280 },
+  { test: (f) => f.includes("logo"), maxWidth: 280 },
   { test: (f) => f.includes("illustration"), maxWidth: 1200 },
-  { test: (f) => f.includes("background"),   maxWidth: 1920 },
-  { test: () => true,                         maxWidth: 800  }, // thumbnails / screenshots
+  { test: (f) => f.includes("background"), maxWidth: 1920 },
+  { test: () => true, maxWidth: 800 }, // thumbnails / screenshots
 ];
 
 async function walk(dir) {
@@ -41,7 +41,9 @@ for (const file of webps) {
   const rule = rules.find((r) => r.test(file));
 
   if (width <= rule.maxWidth) {
-    console.log(`  SKIP  ${relative(PUBLIC_DIR, file).padEnd(58)} (${width}px ≤ ${rule.maxWidth}px)`);
+    console.log(
+      `  SKIP  ${relative(PUBLIC_DIR, file).padEnd(58)} (${width}px ≤ ${rule.maxWidth}px)`
+    );
     continue;
   }
 

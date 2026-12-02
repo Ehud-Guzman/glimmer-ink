@@ -32,18 +32,22 @@ const FounderSection = () => (
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary dark:text-primary-light mb-2">
           The developer
         </p>
-        <h2 className="font-display text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Ehud Mwai</h2>
+        <h2 className="font-display text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          Ehud Mwai
+        </h2>
 
         <p className="text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-          I&apos;m Ehud, the developer behind GlimmerInk. I build business websites, online shops and
-          admin-backed systems, and I stay involved from the first brief through launch and support.
+          I&apos;m Ehud, the developer behind GlimmerInk. I build business websites, online shops
+          and admin-backed systems, and I stay involved from the first brief through launch and
+          support.
         </p>
 
         <p className="text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-          Recent work includes a hotel website in Busia with room browsing, events pages and reservation
-          requests sent to the hotel by email, a corporate site for an agricultural trading company, and an
-          admin-backed trading platform that is still in development. Every project gets the same care:
-          clear structure, fast pages on mobile, and a result you can manage yourself.
+          Recent work includes a hotel website in Busia with room browsing, events pages and
+          reservation requests sent to the hotel by email, a corporate site for an agricultural
+          trading company, and an admin-backed trading platform that is still in development. Every
+          project gets the same care: clear structure, fast pages on mobile, and a result you can
+          manage yourself.
         </p>
 
         <div className="mb-8">
@@ -86,7 +90,7 @@ const FounderSection = () => (
           <div className="px-6 sm:px-8 pb-7 -mt-9">
             <div className="h-[72px] w-[72px] rounded-2xl bg-white border-4 border-white dark:border-gray-800 shadow-lg flex items-center justify-center mb-4 overflow-hidden p-1">
               <img
-                src="/images/GlimmerInklogo1.webp"
+                src="/images/logo-mark.webp"
                 alt="GlimmerInk Creations logo"
                 width="72"
                 height="72"
@@ -117,11 +121,19 @@ const FounderSection = () => (
 
         {/* What to expect */}
         <div className="rounded-2xl border border-primary/20 dark:border-primary/30 bg-gradient-to-r from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/20 p-6">
-          <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-3">What to expect</h3>
+          <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-3">
+            What to expect
+          </h3>
           <ul className="space-y-2.5">
             {expectations.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300"
+              >
+                <CheckCircle2
+                  className="w-4 h-4 mt-0.5 shrink-0 text-primary dark:text-primary-light"
+                  aria-hidden="true"
+                />
                 {item}
               </li>
             ))}
