@@ -212,6 +212,12 @@ const Footer = () => {
             >
               Privacy Policy
             </Link>
+            <Link
+              to="/terms"
+              className="text-text-light/65 dark:text-text-dark/55 hover:text-primary dark:hover:text-primary-light transition-colors"
+            >
+              Terms of Service
+            </Link>
             <button
               type="button"
               onClick={reopenConsent}

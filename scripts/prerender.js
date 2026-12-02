@@ -107,6 +107,7 @@ const STATIC_META = {
   "/blog": { priority: "0.8", changefreq: "weekly" },
   "/about": { priority: "0.7", changefreq: "monthly" },
   "/privacy": { priority: "0.3", changefreq: "yearly" },
+  "/terms": { priority: "0.3", changefreq: "yearly" },
 };
 
 const routes = [

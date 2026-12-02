@@ -22,6 +22,7 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const WebDeveloperBusia = lazy(() => import("./pages/WebDeveloperBusia"));
 
@@ -144,6 +145,7 @@ function AppShell() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path={LOCATION.landingPath} element={<WebDeveloperBusia />} />
             <Route path="*" element={<NotFound />} />

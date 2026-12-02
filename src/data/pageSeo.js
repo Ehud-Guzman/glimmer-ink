@@ -56,6 +56,12 @@ const pageSeo = {
       "How GlimmerInk Creations collects, uses and protects personal information on glimmerink.co.ke, and the rights you have under Kenya's Data Protection Act, 2019.",
     path: "/privacy",
   },
+  terms: {
+    title: "Terms of Service",
+    description:
+      "How GlimmerInk Creations works with clients: quotes, milestones and payments, revisions, ownership of the finished work, support after launch, and cancellation.",
+    path: "/terms",
+  },
   contact: {
     title: "Contact GlimmerInk — Get a Quote",
     description:
