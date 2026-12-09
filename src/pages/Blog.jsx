@@ -24,7 +24,7 @@ const Blog = () => {
       <SEOHead {...pageSeo.blog} jsonLd={BLOG_SCHEMA} />
 
       {/* Hero */}
-      <section className="container-page max-w-4xl pt-10 pb-8 md:pt-16 md:pb-10 animate-fade-up">
+      <section className="container-page max-w-6xl pt-10 pb-8 md:pt-16 md:pb-10 animate-fade-up">
         <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
           <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
           Blog
@@ -41,19 +41,20 @@ const Blog = () => {
         </p>
       </section>
 
-      {/* Posts */}
-      <section className="container-page max-w-4xl pb-16">
-        <div className="space-y-8">
+      {/* Posts: a card grid, so a wide screen is filled instead of leaving an
+          eight-hundred-pixel column stranded in the middle of the page. */}
+      <section className="container-page max-w-6xl pb-14 md:pb-16">
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {sorted.map((post, i) => (
             <motion.article
               key={post.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="group bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 sm:p-8 hover:shadow-xl transition-shadow"
+              transition={{ duration: 0.4, delay: (i % 2) * 0.06 }}
+              className="group flex flex-col rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 sm:p-6 hover:border-primary/40 dark:hover:border-primary-light/40 hover:shadow-xl transition-[box-shadow,border-color]"
             >
-              <div className="flex flex-wrap items-center gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-semibold ${categoryColors[post.category] || "bg-gray-100 text-gray-700"}`}
                 >
@@ -63,7 +64,7 @@ const Blog = () => {
                   <Calendar className="w-3.5 h-3.5" />
                   {new Date(post.date).toLocaleDateString("en-KE", {
                     year: "numeric",
-                    month: "long",
+                    month: "short",
                     day: "numeric",
                   })}
                 </span>
@@ -73,17 +74,18 @@ const Blog = () => {
                 </span>
               </div>
 
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary dark:group-hover:text-primary-light transition-colors">
+              <h2 className="text-xl sm:text-2xl font-bold leading-snug text-gray-900 dark:text-white mb-3 group-hover:text-primary dark:group-hover:text-primary-light transition-colors">
                 <Link to={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
 
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+              <p className="text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-3 mb-5">
                 {post.excerpt}
               </p>
 
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.slice(0, 3).map((tag) => (
+              {/* Pinned to the bottom so the row of links lines up across cards */}
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 dark:border-gray-700/70 pt-4">
+                <div className="flex flex-wrap gap-2 min-w-0">
+                  {post.tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
                       className="px-2.5 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-xs text-gray-600 dark:text-gray-300"
@@ -103,7 +105,7 @@ const Blog = () => {
           ))}
         </div>
 
-        <div className="mt-12 rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-9 sm:px-10 text-center">
+        <div className="mt-12 mx-auto max-w-3xl rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-9 sm:px-10 text-center">
           <h2 className="font-display text-xl sm:text-2xl font-bold mb-2">
             Need a website for your business?
           </h2>

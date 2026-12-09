@@ -124,7 +124,7 @@ const DemoRow = ({ project, index }) => {
   return (
     <article
       aria-labelledby={`demo-${project.slug}`}
-      className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-start"
+      className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start"
     >
       <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
         {hasPhone && (
@@ -221,8 +221,13 @@ const DemoRow = ({ project, index }) => {
             >
               {caption ?? `Screen ${active + 1} of ${images.length}`}
             </p>
+            {/* Six thumbnails across a phone screen were only about fifty pixels
+                wide each, so on small screens they scroll sideways instead and
+                become a grid from sm up. */}
             <div
-              className={`grid gap-2 ${phone ? "grid-cols-5 max-w-[20rem] mx-auto" : "grid-cols-6"}`}
+              className={`flex snap-x gap-2 overflow-x-auto pb-1 sm:grid sm:overflow-visible sm:pb-0 ${
+                phone ? "sm:mx-auto sm:max-w-[20rem] sm:grid-cols-5" : "sm:grid-cols-6"
+              }`}
               role="group"
               aria-label={`${project.title} screenshots`}
             >
@@ -233,7 +238,9 @@ const DemoRow = ({ project, index }) => {
                   onClick={() => setActive(i)}
                   aria-label={captions?.[i] ?? `Show screenshot ${i + 1}`}
                   aria-pressed={i === active}
-                  className={`overflow-hidden rounded-lg border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`shrink-0 snap-start overflow-hidden rounded-lg border-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto ${
+                    phone ? "w-20" : "w-24"
+                  } ${
                     i === active
                       ? "border-primary shadow-md"
                       : "border-transparent opacity-60 hover:opacity-90"
@@ -423,12 +430,12 @@ const Demos = () => {
           />
         </div>
 
-        <div className="relative container-page max-w-6xl pt-10 md:pt-16 pb-10 md:pb-14">
+        <div className="relative container-page max-w-7xl pt-10 md:pt-16 pb-10 md:pb-14">
           <p className="mb-4 flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-primary dark:text-primary-light">
             <span className="h-px w-8 bg-primary/60 dark:bg-primary-light/60" aria-hidden="true" />
             Demos
           </p>
-          <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-bold font-display leading-[1.1] tracking-tight text-balance mb-4">
+          <h1 className="text-[2rem] sm:text-5xl xl:text-6xl font-bold font-display leading-[1.1] tracking-tight text-balance mb-4">
             Try the work,{" "}
             <span className="text-primary dark:text-primary-light">
               don&apos;t just look at it.
@@ -465,7 +472,7 @@ const Demos = () => {
       </header>
 
       <section className="pb-14 md:pb-20">
-        <div className="container-page max-w-6xl space-y-16 md:space-y-24">
+        <div className="container-page max-w-7xl space-y-16 md:space-y-24">
           {demoProjects.map((project, index) => (
             <DemoRow key={project.slug} project={project} index={index} />
           ))}
@@ -473,7 +480,7 @@ const Demos = () => {
       </section>
 
       <section className="pb-12 md:pb-16">
-        <div className="container-page max-w-6xl">
+        <div className="container-page max-w-7xl">
           <div className="rounded-3xl bg-gray-900 dark:bg-gray-800 text-white px-6 py-10 sm:px-12 sm:py-12 text-center">
             <h2 className="font-display text-2xl sm:text-3xl font-bold mb-3">
               Want a system like this for your business?
