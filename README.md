@@ -113,6 +113,31 @@ These keep the layout predictable as pages are added:
   system's `prefers-color-scheme` — so there is no flash and no hydration mismatch.
 - **Anchors** that can be linked to need `scroll-mt-20 lg:scroll-mt-24` to clear the sticky header.
 
+## Contact page
+
+Two things on `/contact` are alive rather than static:
+
+- **The clock.** `src/utils/studioTime.js` reads the real time in Busia (pinned to
+  `Africa/Nairobi`, not the visitor's zone, so a client in Berlin sees when a call would actually
+  be answered) and works out whether the desk is staffed. `StudioClock` renders it as the second
+  hero pill and as the second line of the Working Hours card, with `StatusDot` carrying the
+  green/amber state. The hook goes through `useSyncExternalStore`: the server snapshot is empty,
+  so the prerendered HTML shows the static hours (`Mon–Fri, 8AM–5PM EAT`) and the live value
+  swaps in after hydration — no mismatch, and crawlers still read the opening hours. The snapshot
+  is a string cached per minute, so React re-renders when the minute rolls over and stays quiet
+  in between. `OFFICE_HOURS` in that file is the only place the hours are written down.
+- **The ringing phone tile.** `CallCard` shakes the handset once when the tile is hovered,
+  focused or pressed (`.call-card` and `@keyframes phone-ring` in `src/index.css`). It is
+  decoration around a plain `tel:` link: it works with JavaScript off and the reduced-motion rule
+  flattens the animation, while the badge still says whether the number will be answered right
+  now. No sound is ever played.
+- **The entrances are CSS, not JavaScript.** The tiles use `.card-fade-in` and each quote change
+  uses `.quote-in` (`src/index.css`), so they are painted from the prerendered HTML rather than
+  waiting for hydration. A framer `initial={{ opacity: 0 }}` would ship `style="opacity:0"` in
+  every prerendered page — acceptable for a decorative reveal, not for the one card carrying the
+  `tel:` link. The page-wide `<noscript>` rule in `index.html` covers the JavaScript-off case for
+  the other reveals on the site.
+
 ## Seasonal theme
 
 `src/data/seasons.js` holds the dated seasons, the offer and the copy; the `season-boot` plugin in

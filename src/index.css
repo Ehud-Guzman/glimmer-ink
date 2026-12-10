@@ -179,6 +179,99 @@ a:hover {
   }
 }
 
+/* ----------------------------------- */
+/*  Contact tiles: entrance            */
+/* ----------------------------------- */
+/*
+  These tiles used to fade in through framer-motion, which meant the prerendered
+  HTML shipped style="opacity:0" on every card - invisible until (or without)
+  hydration, on the one page where a dead "Call now" link costs a client. This is
+  the same fade done in CSS: it starts from the parsed HTML, needs no JavaScript
+  at all, and fill-mode backwards hides the card during the stagger delay so
+  there is no flash of the final state first.
+
+  Forwards fill is deliberately left off, otherwise the finished animation would
+  keep pinning `transform: translateY(0)` and the hover lift would stop working.
+*/
+.card-fade-in {
+  animation: fade-up 0.5s ease-out backwards;
+  animation-delay: var(--fade-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The global rule above shortens the animation but not its delay, which would
+     leave the tile blank for up to 300ms. */
+  .card-fade-in {
+    animation-delay: 0s;
+  }
+}
+
+/* ----------------------------------- */
+/*  Contact: quote changes             */
+/* ----------------------------------- */
+/*
+  Same reasoning as the tiles above. This figure is keyed on the active
+  testimonial, so a CSS animation replays on every arrow press - and the first
+  quote is painted straight from the prerendered HTML instead of waiting for
+  framer-motion to hydrate (which used to ship style="opacity:0"). The `to`
+  step is left out on purpose: the browser fills it from the element's own
+  styles, so nothing is pinned once the animation ends.
+*/
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+.quote-in {
+  animation: quote-in 0.45s ease-out;
+}
+
+/* ----------------------------------- */
+/*  Contact: the phone actually rings  */
+/* ----------------------------------- */
+/*
+  Decoration only. The handset shakes once when its tile is hovered, focused or
+  pressed and then stops - a loop would be an itch. The reduced-motion rule at
+  the top of this file flattens the animation to nothing, and the tile is a plain
+  tel: link underneath, so nothing is lost when it cannot play.
+*/
+@keyframes phone-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(-16deg);
+  }
+  24% {
+    transform: rotate(13deg);
+  }
+  38% {
+    transform: rotate(-10deg);
+  }
+  52% {
+    transform: rotate(7deg);
+  }
+  66% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+.call-ring {
+  transform-origin: 50% 62%;
+}
+
+.call-card:hover .call-ring,
+.call-card:focus-within .call-ring,
+.call-card[data-ringing="true"] .call-ring {
+  animation: phone-ring 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
 @layer components {
   .glass-card {
     @apply bg-white/80 backdrop-blur-sm border border-gray-200/50;

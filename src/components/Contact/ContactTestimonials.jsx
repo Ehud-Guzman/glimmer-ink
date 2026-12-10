@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "@/utils/motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
 
@@ -34,11 +33,9 @@ const ContactTestimonials = ({
       </div>
 
       <div className="relative max-w-3xl mx-auto">
-        <motion.figure
+        <figure
           key={activeIndex}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-lg"
+          className="quote-in bg-white dark:bg-gray-800 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 shadow-lg"
         >
           <Quote
             className="w-9 h-9 text-primary/25 dark:text-primary-light/25 mb-4"
@@ -56,7 +53,7 @@ const ContactTestimonials = ({
               {active.project}
             </div>
           </figcaption>
-        </motion.figure>
+        </figure>
 
         {testimonials.length > 1 && (
           <div className="flex items-center justify-center gap-4 mt-6">

@@ -1,12 +1,13 @@
-import { Clock, MapPin, MessageCircle } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import { LOCATION_LABEL } from "@/data/location";
+import StudioClock from "./StudioClock";
 
-// Facts only: what happens after you reach out, and where/when.
-const facts = [
-  { icon: MessageCircle, label: "Reply within 24 hours" },
-  { icon: Clock, label: "Mon–Fri, 8AM–5PM EAT" },
-  { icon: MapPin, label: LOCATION_LABEL },
-];
+// Facts only: what happens after you reach out, and where/when. The middle pill
+// is the live Busia clock (see StudioClock), so it renders itself.
+const PILL =
+  "inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/60 px-3 py-1.5 text-xs sm:text-sm font-medium text-text-light/90 dark:text-text-dark/90";
+
+const ICON = "h-3.5 w-3.5 text-primary dark:text-primary-light";
 
 const ContactHero = () => (
   <section className="relative overflow-hidden pt-10 pb-6 md:pt-16 md:pb-8">
@@ -43,18 +44,17 @@ const ContactHero = () => (
       </p>
 
       <ul className="flex flex-wrap gap-2">
-        {facts.map((fact) => (
-          <li
-            key={fact.label}
-            className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/60 px-3 py-1.5 text-xs sm:text-sm font-medium text-text-light/90 dark:text-text-dark/90"
-          >
-            <fact.icon
-              className="h-3.5 w-3.5 text-primary dark:text-primary-light"
-              aria-hidden="true"
-            />
-            {fact.label}
-          </li>
-        ))}
+        <li className={PILL}>
+          <MessageCircle className={ICON} aria-hidden="true" />
+          Reply within 24 hours
+        </li>
+        <li className={PILL}>
+          <StudioClock />
+        </li>
+        <li className={PILL}>
+          <MapPin className={ICON} aria-hidden="true" />
+          {LOCATION_LABEL}
+        </li>
       </ul>
     </div>
   </section>
