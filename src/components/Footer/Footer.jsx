@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { Link } from "@/components/ui/SlashLink";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import footerStructure from "@/data/footerData";
 import { developmentProjects } from "@/data/developmentProjects";
@@ -47,19 +48,9 @@ const Footer = () => {
             <Link
               to="/"
               aria-label="GlimmerInk Creations home"
-              className="inline-flex rounded-xl bg-white px-2 py-1 -ml-2"
+              className="inline-flex rounded-xl -ml-2"
             >
-              <span className="relative inline-flex">
-                <img
-                  src="/images/logo-blue.webp"
-                  alt="GlimmerInk Creations logo"
-                  width="280"
-                  height="121"
-                  loading="lazy"
-                  className="h-12 w-auto object-contain"
-                />
-                <span className="season-hat" aria-hidden="true" />
-              </span>
+              <BrandLogo className="h-12" />
             </Link>
 
             <p className="mt-4 text-sm leading-relaxed text-text-light/70 dark:text-text-dark/70 max-w-sm">

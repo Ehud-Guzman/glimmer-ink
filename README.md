@@ -38,18 +38,19 @@ why CI and local builds do not need real credentials.
 
 ## Scripts
 
-| Script                   | What it does                                                       |
-| ------------------------ | ------------------------------------------------------------------ |
-| `npm run dev`            | Vite dev server with HMR                                           |
-| `npm run build`          | Client build → SSR build → prerender all routes → `dist/`          |
-| `npm run preview`        | Serve the built `dist/` locally                                    |
-| `npm run lint`           | ESLint 9 flat config over `src/`, `scripts/` and config files      |
-| `npm run format`         | Prettier, writing changes                                          |
-| `npm run format:check`   | Prettier in check mode (what CI runs)                              |
-| `npm run image-variants` | Build responsive twins for new screenshots, refresh `imageMeta.js` |
-| `npm run convert-images` | Convert source images to WebP                                      |
-| `npm run resize-images`  | Resize oversized source images                                     |
-| `npm run make-favicons`  | Regenerate the favicon / app-icon set                              |
+| Script                   | What it does                                                          |
+| ------------------------ | --------------------------------------------------------------------- |
+| `npm run dev`            | Vite dev server with HMR                                              |
+| `npm run build`          | Client build → SSR build → prerender all routes → `dist/`             |
+| `npm run preview`        | Serve the built `dist/` locally                                       |
+| `npm run lint`           | ESLint 9 flat config over `src/`, `scripts/` and config files         |
+| `npm run format`         | Prettier, writing changes                                             |
+| `npm run format:check`   | Prettier in check mode (what CI runs)                                 |
+| `npm run image-variants` | Build responsive twins for new screenshots, refresh `imageMeta.js`    |
+| `npm run logo-light`     | Rebuild `logo-white.webp` (dark-theme wordmark) from `logo-blue.webp` |
+| `npm run convert-images` | Convert source images to WebP                                         |
+| `npm run resize-images`  | Resize oversized source images                                        |
+| `npm run make-favicons`  | Regenerate the favicon / app-icon set                                 |
 
 Two asset generators are run by hand rather than through npm, because they are only needed when
 copy or the mark changes: `node scripts/generate-og.js` (1200×630 social cards; needs
@@ -70,7 +71,8 @@ src/
   season.css        the seasonal theme (see below)
 scripts/
   prerender.js      renders every route with the SSR bundle, rewrites head tags, writes sitemap
-  make-image-variants.js, convert-to-webp.js, resize-images.js, generate-og.js
+  make-image-variants.js, convert-to-webp.js, resize-images.js, generate-og.js,
+  make-logo-light.js
 public/             fonts, images, favicons, service worker, robots.txt, _redirects
 ```
 
@@ -151,8 +153,13 @@ Add a screenshot, run `npm run image-variants`, and commit the generated twins p
 `src/data/imageMeta.js`. `SafeImage` uses that metadata for intrinsic `width`/`height` (zero layout
 shift) and to pick the right variant, so no image should be dropped in without it.
 
-`public/` holds two logo files, named for their job: `logo-blue.webp` (header, footer, mobile menu)
-and `logo-mark.webp` (the small About avatar). `public/favicon_io/` is the generated app-icon set
+`public/` holds three logo files, named for their job: `logo-blue.webp` (light theme — flat RGB with a
+near-white plate baked in, so it needs no card behind it), `logo-white.webp` (dark theme: the same
+artwork as white ink on transparency) and `logo-mark.webp` (the small About avatar). `BrandLogo`
+swaps the first two with `dark:hidden` / `dark:block`, so the header, mobile menu and footer show one
+logo on either theme with nothing parked behind it. After replacing the wordmark, run
+`npm run logo-light` to regenerate the white twin, then `npm run image-variants` so `imageMeta.js`
+picks up the new file. `public/favicon_io/` is the generated app-icon set
 referenced by `manifest.webmanifest`, `index.html` and the service worker — regenerate it with
 `npm run make-favicons` rather than editing those files by name.
 
